@@ -10,5 +10,6 @@
 | RxJS | [ReactiveX/RxJS](https://github.com/ReactiveX/rxjs)，Apache-2.0 | `js/rxjs.umd.min.js` 文件头 |
 | Bootstrap | [twbs/bootstrap](https://github.com/twbs/bootstrap)，MIT | `css/bootstrap.min.css` 文件头 |
 | Google Docs 文字工具 | Dictus ApS，MIT，Copyright (c) 2017 | `js/content/googleDocsUtil.js` 文件头 |
+| 文档截图中的 MDN 文章 | [《认知无障碍》](https://developer.mozilla.org/zh-CN/docs/Web/Accessibility/Guides/Cognitive_accessibility)，Mozilla Contributors，CC BY-SA 2.5 或后续版本 | `docs/SCREENSHOTS.md` |
 
 发布源码或扩展包时，请保留这些声明、代码中的版权注释以及 PDF.js 各子目录内的许可文件。
