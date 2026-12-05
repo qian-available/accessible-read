@@ -195,7 +195,7 @@ var contentHandlers = [
     }
   },
 
-  // Read Aloud PDF viewer ---------------------------------------------------
+  // Built-in PDF viewer -----------------------------------------------------
   {
     match: url => url.startsWith(brapi.runtime.getURL("pdf-viewer.html")),
     getSourceUri: tab => "pdfviewer:" + tab.id,

@@ -3,7 +3,7 @@
  * Supports 11 providers (OpenAI, OpenAI-Compatible, SiliconFlow, DashScope,
  * ElevenLabs, Azure Speech, Fish Audio, MiniMax, Volcengine, Gemini TTS,
  * and Generic Custom HTTP/REST) via MV3 Service Worker proxy to bypass
- * COEP (require-corp) and CORS cleanly without affecting Piper local TTS.
+ * CORS cleanly.
  */
 
 var CUSTOM_TTS_PRESETS = [
@@ -144,7 +144,7 @@ var CUSTOM_TTS_PRESETS = [
     label: "阿里云百炼 DashScope (Qwen-Audio-TTS)",
     category: "china",
     description: "阿里云百炼 Qwen-Audio-TTS 语音合成，默认使用谢舒柔音色，自动解析 audio.url / audio.data。",
-    hint: "使用北京地域业务空间对应的 DashScope API Key。默认音色为谢舒柔（xieshurou_v3.1），接口地址需包含完整 SpeechSynthesizer 路径。",
+    hint: "使用北京地域业务空间对应的 DashScope API Key。默认音色为谢舒柔（xieshurou_v3.1），默认地址为多模态语音合成 HTTP 接口，也可填写 compatible-mode 地址。",
     docsUrl: "https://help.aliyun.com/zh/model-studio/qwen-audio-tts-http-api",
     defaultBaseUrl: "https://dashscope.aliyuncs.com/api/v1/services/aigc/multimodal-generation/generation",
     defaultModel: "qwen-audio-3.1-tts-flash",
@@ -927,7 +927,7 @@ function resolveCustomProfileVoices(profile) {
 }
 
 /**
- * CustomApiTtsEngine — Implements Read Aloud TtsEngine interface with LRU cache
+ * CustomApiTtsEngine — Implements TtsEngine interface with LRU cache
  */
 function CustomApiTtsEngine() {
   const lruCache = new Map();
@@ -1144,9 +1144,9 @@ function CustomApiTtsEngine() {
         provider: "openai-compatible",
         baseUrl: trimmedBase,
         apiKey,
-        model: model || "qwen-tts",
-        voiceId: voiceId || "Cherry",
-        format: format || "mp3",
+        model: model || "qwen-audio-3.1-tts-flash",
+        voiceId: voiceId || "xieshurou_v3.1",
+        format: format || "wav",
         speed: 1.0,
         text
       });
@@ -1154,10 +1154,10 @@ function CustomApiTtsEngine() {
 
     const extra = customTtsParseExtraParams(profile.extraParamsJson);
     const bodyObj = {
-      model: model || "qwen-tts",
+      model: model || "qwen-audio-3.1-tts-flash",
       input: {
         text: text,
-        voice: voiceId || "Cherry",
+        voice: voiceId || "xieshurou_v3.1",
       },
     };
     if (extra) {
@@ -1293,7 +1293,7 @@ function CustomApiTtsEngine() {
         "Ocp-Apim-Subscription-Key": apiKey,
         "Content-Type": "application/ssml+xml",
         "X-Microsoft-OutputFormat": outputFormat,
-        "User-Agent": "ReadAloudStudio",
+        "User-Agent": "AccessibleRead",
       },
       body: ssml,
       responseType: "audio",
@@ -1421,7 +1421,7 @@ function CustomApiTtsEngine() {
         cluster: cluster,
       },
       user: {
-        uid: "read-aloud-studio",
+        uid: "accessible-read",
       },
       audio: {
         voice_type: voiceId || "zh_female_cancan_mars_bigtts",

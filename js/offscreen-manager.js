@@ -49,7 +49,7 @@ function makeOffscreenManager(api, clients, {timeout = 5000, pollInterval = 100}
         try {
           await bounded(() => api.offscreen.createDocument({
             reasons: ["AUDIO_PLAYBACK"],
-            justification: "Read Aloud would like to play audio in the background",
+            justification: "Accessible Read plays synthesized speech audio in the background",
             url
           }))
         } catch (err) {

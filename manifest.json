@@ -54,12 +54,6 @@
       "run_at": "document_idle"
     }
   ],
-  "cross_origin_embedder_policy": {
-    "value": "require-corp"
-  },
-  "cross_origin_opener_policy": {
-    "value": "same-origin"
-  },
   "default_locale": "en",
   "description": "__MSG_extension_description__",
   "host_permissions": [
@@ -73,7 +67,7 @@
     "48": "img/icon-48.png"
   },
   "manifest_version": 3,
-  "minimum_chrome_version": "99",
+  "minimum_chrome_version": "109",
   "name": "__MSG_extension_name__",
   "optional_host_permissions": [
     "file://*/*"
@@ -81,7 +75,6 @@
   "optional_permissions": [
     "webNavigation"
   ],
-  "options_page": "options.html",
   "options_ui": {
     "page": "options.html",
     "open_in_tab": true

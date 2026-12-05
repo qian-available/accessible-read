@@ -1688,7 +1688,7 @@
         }
       });
     } else if (isOpera() && /locked fullscreen/.test(err.message)) {
-      $("#status").html("Click <a href='#open-player-tab'>here</a> to start read aloud.").parent().show();
+      $("#status").html("点击<a href='#open-player-tab'>此处</a>以启动后台播放器。").parent().show();
       $("#status a").click(async function() {
         try {
           playerCheckIn$.pipe(rxjs.take(1)).subscribe(() => $("#test-voice").click());

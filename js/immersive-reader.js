@@ -1961,9 +1961,6 @@
 
   function getActiveVoiceBadgeHtml() {
     var name = state.voiceName || "";
-    if (/^Piper\b/i.test(name)) {
-      return '<span class="ra-badge ra-badge-sage">本地神经</span>';
-    }
     if (/^CustomAPI \[/.test(name)) {
       return '<span class="ra-badge ra-badge-blue">Custom API</span>';
     }

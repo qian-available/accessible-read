@@ -126,16 +126,23 @@ async function installContentScripts() {
 }
 
 function installContextMenus() {
-  if (brapi.contextMenus)
-  brapi.contextMenus.create({
-    id: "read-selection",
-    title: brapi.i18n.getMessage("context_read_selection"),
-    contexts: ["selection"]
-  },
-  function() {
-    if (brapi.runtime.lastError) console.error(brapi.runtime.lastError)
-    else console.info("Installed context menus")
-  })
+  if (!brapi.contextMenus) return
+  const createMenu = function() {
+    brapi.contextMenus.create({
+      id: "read-selection",
+      title: brapi.i18n.getMessage("context_read_selection"),
+      contexts: ["selection"]
+    },
+    function() {
+      if (brapi.runtime.lastError) console.error(brapi.runtime.lastError)
+      else console.info("Installed context menus")
+    })
+  }
+  if (typeof brapi.contextMenus.removeAll === "function") {
+    brapi.contextMenus.removeAll(createMenu)
+  } else {
+    createMenu()
+  }
 }
 
 
@@ -186,34 +193,6 @@ brapi.commands.onCommand.addListener(function(command) {
       .catch(handleHeadlessError)
   }
 })
-
-
-/**
- * Listener for external calls
- */
-brapi.runtime.onMessageExternal.addListener(
-  (request, sender) => {
-    if (request.method == "play" && typeof request.text == "string") {
-      playText(request.text)
-        .catch(handleHeadlessError)
-    }
-    else if (request.method == "pause") {
-      pause()
-        .catch(handleHeadlessError)
-    }
-    else if (request.method == "stop") {
-      stop()
-        .catch(handleHeadlessError)
-    }
-    else if (request.method == "resume") {
-      resume()
-        .catch(handleHeadlessError)
-    }
-    else {
-      handleHeadlessError(new Error("Bad method call"))
-    }
-  })
-
 
 
 /**
@@ -620,7 +599,19 @@ async function setVoice(voiceName) {
   return true
 }
 
+function isTrustedExtensionSender(sender) {
+  if (!sender || sender === globalThis) return true
+  if (sender.id && sender.id !== brapi.runtime.id) return false
+  const extOrigin = brapi.runtime.getURL("")
+  if (sender.url) return sender.url.startsWith(extOrigin)
+  if (sender.origin) return extOrigin.startsWith(sender.origin + "/")
+  return !sender.tab
+}
+
 function proxyCustomTtsFetch(req) {
+  if (!isTrustedExtensionSender(this)) {
+    return Promise.resolve({ok: false, status: 0, statusText: "", contentType: "", error: "拒绝非扩展页面的 TTS 代理请求"})
+  }
   if (typeof executeProxyCustomTtsFetch !== "function") {
     return Promise.resolve({ok: false, status: 0, statusText: "", contentType: "", error: "Custom TTS 代理未加载"})
   }
@@ -628,6 +619,9 @@ function proxyCustomTtsFetch(req) {
 }
 
 async function testCustomTtsProfile(profile, sampleText) {
+  if (!isTrustedExtensionSender(this)) {
+    return {ok: false, error: "拒绝非扩展页面的 TTS 配置测试请求", latencyMs: 0}
+  }
   const text = (sampleText && String(sampleText).trim())
     || "你好，这是无障碍听读的语音测试。Welcome to accessible listening."
   const started = Date.now()
