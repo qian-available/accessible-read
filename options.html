@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>无障碍听读 · 设置工作室</title>
+  <link rel="icon" type="image/png" href="img/icon-32.png">
+
+  <link rel="stylesheet" type="text/css" href="css/anthropic-theme.css">
+  <link rel="stylesheet" type="text/css" href="css/common.css">
+  <link rel="stylesheet" type="text/css" href="css/options.css">
+  <script src="js/select-styles.js" defer></script>
+
+  <script src="js/theme.js"></script>
+  <script src="js/rxjs.umd.min.js"></script>
+  <script src="js/jquery-3.7.1.min.js"></script>
+  <script src="js/defaults.js"></script>
+  <script src="js/messaging.js"></script>
+  <script src="js/custom-tts.js"></script>
+  <script src="js/tts-engines.js"></script>
+  <script src="js/options.js"></script>
+</head>
+<body>
+  <div class="ra-studio">
+    <!-- Left Navigation Rail (collapses to top bar on narrow screens / embedded options_ui) -->
+    <aside class="ra-sidebar" aria-label="设置导航">
+      <div class="ra-sidebar-brand">
+        <span class="ra-emblem" aria-hidden="true">
+          <img src="img/studio-mark.svg" width="34" height="34" alt="" draggable="false">
+        </span>
+        <div class="ra-sidebar-title-wrap">
+          <h1 class="ra-sidebar-title">无障碍听读</h1>
+          <p class="ra-sidebar-sub">沉浸式朗读与语音工作室</p>
+        </div>
+        <button type="button" class="close" aria-label="返回" title="返回">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+
+      <nav class="ra-nav" role="tablist" aria-label="设置分区">
+        <button type="button" class="ra-nav-item is-active" role="tab" aria-selected="true" data-tab="voice" aria-controls="panel-voice">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="currentColor" d="M11.9 5.35a1 1 0 0 1 1.6.8v11.7a1 1 0 0 1-1.6.8l-4.1-3.1H5.5a1.75 1.75 0 0 1-1.75-1.75v-3.6A1.75 1.75 0 0 1 5.5 8.45h2.3z"/>
+            <path d="M17 7.1c4 2.4 4 7.4 0 9.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <span>语音与播放</span>
+        </button>
+
+        <button type="button" class="ra-nav-item" role="tab" aria-selected="false" data-tab="custom-tts" aria-controls="panel-custom-tts">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 2v4"/>
+            <path d="M12 18v4"/>
+            <path d="m4.93 4.93 2.83 2.83"/>
+            <path d="m16.24 16.24 2.83 2.83"/>
+            <path d="M2 12h4"/>
+            <path d="M18 12h4"/>
+            <path d="m4.93 19.07 2.83-2.83"/>
+            <path d="m16.24 7.76 2.83-2.83"/>
+          </svg>
+          <span>自定义 TTS API</span>
+          <span class="ra-nav-badge" id="nav-custom-tts-count" hidden>0</span>
+        </button>
+
+        <button type="button" class="ra-nav-item" role="tab" aria-selected="false" data-tab="immersive" aria-controls="panel-immersive">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 7V4h16v3"/>
+            <path d="M9 20h6"/>
+            <path d="M12 4v16"/>
+          </svg>
+          <span>沉浸式局部朗读</span>
+        </button>
+
+        <button type="button" class="ra-nav-item" role="tab" aria-selected="false" data-tab="extraction" aria-controls="panel-extraction">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/>
+            <polyline points="14 2 14 8 20 8"/>
+            <line x1="8" x2="16" y1="13" y2="13"/>
+            <line x1="8" x2="14" y1="17" y2="17"/>
+          </svg>
+          <span>正文提取与 SPA</span>
+        </button>
+
+        <button type="button" class="ra-nav-item" role="tab" aria-selected="false" data-tab="appearance" aria-controls="panel-appearance">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M12 3v18"/>
+            <path d="M12 8l6-2.5"/>
+            <path d="M12 12l7-2"/>
+            <path d="M12 16l6-1.5"/>
+          </svg>
+          <span>外观与站点规则</span>
+        </button>
+      </nav>
+
+      <div class="ra-sidebar-footer">
+        <div class="ra-segmented ra-sidebar-theme" id="sidebar-theme-switcher" role="group" aria-label="主题切换">
+          <button type="button" data-theme-mode="light">暖纸</button>
+          <button type="button" data-theme-mode="dark">深炭</button>
+          <button type="button" data-theme-mode="system">系统</button>
+        </div>
+
+        <div class="ra-sidebar-links">
+          <a href="advanced-options.html" id="expand-button" class="ra-sidebar-link">
+            <span>高级替换词</span>
+            <i class="material-icons" aria-hidden="true"><svg><use href="img/icons.svg#open_in_new"/></svg></i>
+          </a>
+          <button type="button" id="hotkeys-link" class="ra-sidebar-link">
+            <span data-i18n="options_hotkeys_link">编辑快捷键</span>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Settings Canvas -->
+    <main class="ra-main">
+      <div class="ra-main-inner">
+        <section class="ra-source-tools" aria-label="当前网页">
+          <div><strong>当前网页</strong><p id="source-page-title">打开网页后，点击工具栏图标即可连接</p><p id="source-page-status" role="status"></p></div>
+          <div class="ra-source-actions">
+            <button type="button" class="ra-btn ra-btn-primary" id="source-read-page" disabled>朗读本页</button>
+            <button type="button" class="ra-btn" id="source-repair" disabled>恢复页内喇叭</button>
+            <button type="button" class="ra-btn" id="source-stop">停止朗读</button>
+            <button type="button" class="ra-btn" id="source-open-pdf">PDF 阅读器</button>
+          </div>
+        </section>
+
+        <!-- Floating Saved Indicator -->
+        <div class="ra-save-toast green-check" role="status" aria-live="polite">
+          <i class="material-icons" aria-hidden="true"><svg><use href="img/icons.svg#check"/></svg></i>
+          <span>已自动保存</span>
+        </div>
+
+        <!-- ================================================================
+             TAB 1: 语音与播放 (Voice & Playback)
+             ================================================================ -->
+        <section id="panel-voice" class="ra-panel is-active" role="tabpanel">
+          <header class="ra-panel-header">
+            <p class="ra-eyebrow">VOICE &amp; PLAYBACK</p>
+            <h2 class="ra-panel-title">语音与播放设置</h2>
+            <p class="ra-panel-desc">选择自定义 TTS API 或系统语音，并微调语速、音调与高亮方式。</p>
+          </header>
+
+          <!-- Voice Selector Card -->
+          <div class="ra-card ra-section-card">
+            <div class="ra-field-header">
+              <div class="ra-field-label-row">
+                <label for="voices" class="ra-field-label" data-i18n="options_voice_label">朗读语音</label>
+                <button id="voice-info-button" class="setting-info-button" type="button" aria-expanded="false" aria-controls="voice-info" hidden>
+                  <i class="material-icons" aria-hidden="true"><svg><use href="img/icons.svg#info_outline"/></svg></i>
+                </button>
+              </div>
+              <div class="ra-field-actions">
+                <button id="languages-edit-button" type="button" class="ra-btn ra-btn-sm">
+                  <i class="material-icons" aria-hidden="true"><svg><use href="img/icons.svg#filter_alt"/></svg></i>
+                  <span>语言筛选</span>
+                </button>
+                <button id="btn-goto-custom-tts" type="button" class="ra-btn ra-btn-soft ra-btn-sm">
+                  配置自定义 API
+                </button>
+              </div>
+            </div>
+
+            <div class="voice-selector">
+              <select id="voices" class="ra-select form-control"></select>
+              <div id="voice-info" class="setting-info-popup" role="region" aria-labelledby="voice-info-button" hidden>
+                系统语音由浏览器提供；自定义语音使用你配置的 API。
+              </div>
+            </div>
+
+            <div class="ra-api-setup-card">
+              <div class="ra-api-setup-body">
+                <h3 class="ra-api-setup-title">连接你自己的语音 API</h3>
+                <p class="ra-api-setup-desc">支持云端服务和本地 TTS 服务器。先填写接口地址与凭据，启用配置后选择对应音色。未配置时可使用系统语音。</p>
+              </div>
+              <div class="ra-api-setup-actions"><button type="button" id="btn-configure-api" class="ra-btn ra-btn-primary ra-btn-sm">配置语音 API</button></div>
+            </div>
+          </div>
+
+          <!-- Rate, Pitch & Volume Tuning Card -->
+          <div class="ra-card ra-section-card">
+            <!-- Rate -->
+            <div class="ra-tuning-row">
+              <div class="ra-tuning-head">
+                <div class="ra-field-label-row">
+                  <span class="ra-field-label" data-i18n="options_rate_label">朗读速度</span>
+                  <span class="ra-value-pill" id="rate-display-value">1.00×</span>
+                  <button id="rate-edit-button" type="button" class="ra-icon-inline" title="手动输入精确倍速" aria-label="手动输入精确倍速">
+                    <i class="material-icons" aria-hidden="true"><svg><use href="img/icons.svg#mode_edit"/></svg></i>
+                  </button>
+                  <button id="rate-info-button" class="setting-info-button" type="button" aria-expanded="false" aria-controls="rate-warning" hidden>
+                    <i class="material-icons" aria-hidden="true"><svg><use href="img/icons.svg#info_outline"/></svg></i>
+                  </button>
+                </div>
+                <div class="ra-rate-presets" id="rate-presets" role="group" aria-label="快捷语速">
+                  <button type="button" data-rate="0.8">0.8×</button>
+                  <button type="button" data-rate="1">1.0×</button>
+                  <button type="button" data-rate="1.25">1.25×</button>
+                  <button type="button" data-rate="1.5">1.5×</button>
+                  <button type="button" data-rate="2">2.0×</button>
+                </div>
+              </div>
+              <div class="ra-slider-wrap">
+                <div id="rate" class="slider" data-min="-1" data-max="1" data-steps="40" data-pow="3"></div>
+                <div id="rate-input-div">
+                  <input id="rate-input" class="ra-input form-control" type="text" maxlength="5" placeholder="0.1 - 10"/>
+                </div>
+                <div id="rate-warning" class="setting-info-popup" role="region" aria-labelledby="rate-info-button" data-i18n="options_rate_warning" hidden></div>
+              </div>
+            </div>
+
+            <!-- Pitch -->
+            <div class="ra-tuning-row pitch-visible">
+              <div class="ra-tuning-head">
+                <div class="ra-field-label-row">
+                  <span class="ra-field-label" data-i18n="options_pitch_label">朗读音调</span>
+                  <span class="ra-value-pill" id="pitch-display-value">1.00</span>
+                </div>
+              </div>
+              <div class="ra-slider-wrap">
+                <div id="pitch" class="slider" data-min="0" data-max="2" data-steps="40"></div>
+              </div>
+            </div>
+
+            <!-- Volume -->
+            <div class="ra-tuning-row">
+              <div class="ra-tuning-head">
+                <div class="ra-field-label-row">
+                  <span class="ra-field-label" data-i18n="options_volume_label">朗读音量</span>
+                  <span class="ra-value-pill" id="volume-display-value">100%</span>
+                </div>
+              </div>
+              <div class="ra-slider-wrap">
+                <div id="volume" class="slider" data-min="0" data-max="1" data-steps="40"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Highlighting & Playback Mode Card -->
+          <div class="ra-card ra-section-card">
+            <div class="ra-grid-2">
+              <div class="ra-form-field audio-playback-visible">
+                <label for="audio-playback" class="ra-field-label" data-i18n="options_audio_playback">音频播放方式</label>
+                <select id="audio-playback" class="ra-select form-control">
+                  <option value="false" data-i18n="options_audio_playback_standalone">使用独立后台标签页</option>
+                  <option value="true" data-i18n="options_audio_playback_embedded">在当前页面内播放</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="ra-action-bar buttons">
+              <button type="button" id="test-voice" class="ra-btn ra-btn-primary">
+                <span class="spinner" style="display:none"></span>
+                <span data-i18n="options_test_button">去测试</span>
+              </button>
+              <button type="button" id="reset" class="ra-btn" data-i18n="options_reset_button">重设基础参数</button>
+              <a href="advanced-options.html" class="ra-btn ra-btn-ghost">词句替换与蓝牙静音修复 →</a>
+            </div>
+
+            <div class="ra-status-wrap">
+              <small id="status"></small>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             TAB 2: 自定义 TTS API 工作室 (Custom TTS API Studio)
+             ================================================================ -->
+        <section id="panel-custom-tts" class="ra-panel" role="tabpanel" hidden>
+          <header class="ra-panel-header">
+            <p class="ra-eyebrow">CUSTOM TTS API STUDIO</p>
+            <h2 class="ra-panel-title">自定义 TTS API 工作室</h2>
+            <p class="ra-panel-desc">接入 OpenAI、硅基流动、阿里云百炼、ElevenLabs、Azure、Fish Audio、MiniMax、火山引擎、Gemini 或任意自定义 REST 接口。所有请求经由 Service Worker 安全代理，免受跨域与 COEP 限制。</p>
+          </header>
+
+          <!-- Configured Profiles -->
+          <div class="ra-card ra-section-card">
+            <div class="ra-section-head">
+              <div>
+                <h3 class="ra-card-title">已配置的自定义语音源</h3>
+                <p class="ra-card-sub">启用后的音色会自动出现在语音下拉框与弹窗快捷切换列表中。</p>
+              </div>
+              <button type="button" id="btn-add-blank-profile" class="ra-btn ra-btn-primary ra-btn-sm">
+                + 新建配置
+              </button>
+            </div>
+
+            <div id="custom-tts-list" class="ra-profile-list"></div>
+          </div>
+
+          <!-- Quick-Add Provider Preset Gallery -->
+          <div class="ra-card ra-section-card">
+            <div class="ra-section-head">
+              <div>
+                <h3 class="ra-card-title">主流服务商快捷模板</h3>
+                <p class="ra-card-sub">点击任意服务商卡片，自动预填接口地址、推荐模型与示例音色。</p>
+              </div>
+            </div>
+            <div id="custom-tts-presets" class="ra-preset-grid"></div>
+          </div>
+
+        </section>
+
+        <!-- ================================================================
+             TAB 3: 沉浸式局部朗读 (Immersive Reading)
+             ================================================================ -->
+        <section id="panel-immersive" class="ra-panel" role="tabpanel" hidden>
+          <header class="ra-panel-header">
+            <p class="ra-eyebrow">IMMERSIVE READING</p>
+            <h2 class="ra-panel-title">沉浸式局部朗读</h2>
+            <p class="ra-panel-desc">像沉浸式翻译一样自然地融入每个网页：段落旁轻巧小喇叭、逐句朗读、划词浮窗、贴边悬浮球与迷你播控条。</p>
+          </header>
+
+          <!-- Master Switch -->
+          <div class="ra-card ra-section-card">
+            <div class="ra-toggle-row ra-master-row">
+              <div class="ra-toggle-copy">
+                <h3 class="ra-card-title">启用网页内沉浸式局部朗读</h3>
+                <p class="ra-card-sub">关闭后将暂停所有网页内的段落小喇叭、悬浮球与划词浮窗（不影响扩展弹窗整页朗读）。</p>
+              </div>
+              <label class="ra-switch">
+                <input type="checkbox" id="imm-enabled">
+                <span class="ra-switch-track"></span>
+              </label>
+            </div>
+          </div>
+
+          <div id="immersive-subsettings" class="ra-subsettings-stack">
+            <!-- Paragraph Speaker Icon -->
+            <div class="ra-card ra-section-card">
+              <h3 class="ra-card-title">段落小喇叭图标</h3>
+              <p class="ra-card-sub">在网页正文、标题与列表项旁注入 Anthropic 暖色调朗读按钮，指哪读哪。</p>
+
+              <div class="ra-option-block">
+                <span class="ra-field-label">显示方式</span>
+                <div class="ra-choice-grid ra-choice-3" id="imm-paragraph-mode">
+                  <button type="button" class="ra-choice-card" data-value="always">
+                    <span class="ra-choice-title">常驻轻巧图标</span>
+                    <span class="ra-choice-tag">默认推荐</span>
+                    <span class="ra-choice-desc">每个可读段落旁柔和常驻，点击即读</span>
+                  </button>
+                  <button type="button" class="ra-choice-card" data-value="hover">
+                    <span class="ra-choice-title">悬停时显现</span>
+                    <span class="ra-choice-desc">鼠标移至段落时轻盈浮现，极致清爽</span>
+                  </button>
+                  <button type="button" class="ra-choice-card" data-value="off">
+                    <span class="ra-choice-title">关闭段落图标</span>
+                    <span class="ra-choice-desc">仅保留划词浮窗或快捷键触发</span>
+                  </button>
+                </div>
+              </div>
+
+              <p class="ra-info-note">喇叭显示在每句话后。点击只读这一句，读完即停。Shift + 点击或悬停菜单可从此句连读；划词后可选择「从此处朗读」。</p>
+            </div>
+
+            <!-- In-Page Highlight & Follow -->
+            <div class="ra-card ra-section-card">
+              <h3 class="ra-card-title">原文朗读高亮样式</h3>
+              <p class="ra-card-sub">朗读进行时直接在原网页段落上给出柔和的视觉焦点。</p>
+
+              <div class="ra-choice-grid ra-choice-3 ra-mt-12" id="imm-highlight-style">
+                <button type="button" class="ra-choice-card ra-hl-card" data-value="soft-fill">
+                  <span class="ra-hl-preview ra-hl-soft-fill">沉浸式朗读段落高亮示例</span>
+                  <span class="ra-choice-title">陶土橙柔和底纹</span>
+                </button>
+                <button type="button" class="ra-choice-card ra-hl-card" data-value="left-border">
+                  <span class="ra-hl-preview ra-hl-left-border">沉浸式朗读段落高亮示例</span>
+                  <span class="ra-choice-title">左侧陶土竖条</span>
+                </button>
+                <button type="button" class="ra-choice-card ra-hl-card" data-value="underline">
+                  <span class="ra-hl-preview ra-hl-underline">沉浸式朗读段落高亮示例</span>
+                  <span class="ra-choice-title">底部柔和下划线</span>
+                </button>
+              </div>
+
+              <div class="ra-toggle-list ra-mt-16">
+                <div class="ra-toggle-row">
+                  <div class="ra-toggle-copy">
+                    <span class="ra-field-label">自动滚动跟随当前朗读段落</span>
+                    <p class="ra-card-sub">连续朗读时平滑滚动页面，始终保持焦点在视野舒适区。</p>
+                  </div>
+                  <label class="ra-switch">
+                    <input type="checkbox" id="imm-auto-scroll">
+                    <span class="ra-switch-track"></span>
+                  </label>
+                </div>
+
+                <div class="ra-toggle-row">
+                  <div class="ra-toggle-copy">
+                    <span class="ra-field-label">跳过代码块（&lt;pre&gt; / &lt;code&gt;）</span>
+                    <p class="ra-card-sub">避免在技术文档中朗读冗长的代码符号与命令行片段。</p>
+                  </div>
+                  <label class="ra-switch">
+                    <input type="checkbox" id="imm-skip-code">
+                    <span class="ra-switch-track"></span>
+                  </label>
+                </div>
+
+                <div class="ra-toggle-row">
+                  <div class="ra-toggle-copy">
+                    <span class="ra-field-label">显示网页内迷你播控条</span>
+                    <p class="ra-card-sub">底部悬浮胶囊控制栏，随时暂停、快进退、调倍速与切换语音。</p>
+                  </div>
+                  <label class="ra-switch">
+                    <input type="checkbox" id="imm-mini-player">
+                    <span class="ra-switch-track"></span>
+                  </label>
+                </div>
+
+                <div class="ra-toggle-row">
+                  <div class="ra-toggle-copy">
+                    <span class="ra-field-label">显示页面朗读进度提示</span>
+                    <p class="ra-card-sub">在迷你播控条中展示当前段落进度与剩余状态。</p>
+                  </div>
+                  <label class="ra-switch">
+                    <input type="checkbox" id="imm-progress">
+                    <span class="ra-switch-track"></span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- Floating Ball & Selection Popup -->
+            <div class="ra-card ra-section-card">
+              <h3 class="ra-card-title">贴边悬浮球与划词朗读</h3>
+              <div class="ra-toggle-list ra-mt-12">
+                <div class="ra-toggle-row">
+                  <div class="ra-toggle-copy">
+                    <span class="ra-field-label">贴边悬浮球</span>
+                    <p class="ra-card-sub">网页侧边可拖拽小圆球，一键朗读整页、开关段落小喇叭或对当前站点快速设置。</p>
+                  </div>
+                  <label class="ra-switch">
+                    <input type="checkbox" id="imm-floating-ball">
+                    <span class="ra-switch-track"></span>
+                  </label>
+                </div>
+
+                <div class="ra-subrow" id="imm-ball-side-row">
+                  <span class="ra-subrow-label">悬浮球停靠边缘</span>
+                  <div class="ra-segmented" id="imm-ball-side">
+                    <button type="button" data-value="right">停靠右侧</button>
+                    <button type="button" data-value="left">停靠左侧</button>
+                  </div>
+                </div>
+
+                <div class="ra-toggle-row">
+                  <div class="ra-toggle-copy">
+                    <span class="ra-field-label">划词即读浮窗</span>
+                    <p class="ra-card-sub">鼠标选中任意网页文字（包括侧边栏、表格与目录项），立刻浮现「朗读选中」按钮。</p>
+                  </div>
+                  <label class="ra-switch">
+                    <input type="checkbox" id="imm-selection-popup">
+                    <span class="ra-switch-track"></span>
+                  </label>
+                </div>
+
+                <div class="ra-subrow" id="imm-selection-mode-row">
+                  <span class="ra-subrow-label">划词触发形态</span>
+                  <div class="ra-segmented" id="imm-selection-trigger">
+                    <button type="button" data-value="toolbar">直接显示快捷工具条</button>
+                    <button type="button" data-value="icon">先显示小圆点图标</button>
+                  </div>
+                </div>
+
+                <div class="ra-toggle-row">
+                  <div class="ra-toggle-copy">
+                    <span class="ra-field-label">忽略输入框内的文本选中</span>
+                    <p class="ra-card-sub">在 input / textarea / 富文本编辑器中选中文字时不弹出划词浮窗。</p>
+                  </div>
+                  <label class="ra-switch">
+                    <input type="checkbox" id="imm-ignore-inputs">
+                    <span class="ra-switch-track"></span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- Immersive Shortcuts -->
+            <div class="ra-card ra-section-card">
+              <div class="ra-section-head">
+                <div>
+                  <h3 class="ra-card-title">网页内快捷操作键</h3>
+                  <p class="ra-card-sub">点击任意输入框并直接按下组合键即可自定义（支持 Alt / Shift / Ctrl 组合）。</p>
+                </div>
+                <button type="button" id="btn-reset-shortcuts" class="ra-btn ra-btn-sm">恢复默认</button>
+              </div>
+
+              <div class="ra-shortcut-grid ra-mt-12">
+                <label class="ra-shortcut-item">
+                  <span>开关段落小喇叭</span>
+                  <input type="text" class="ra-input ra-shortcut-input" data-shortcut="toggleParagraphButtons" readonly>
+                </label>
+                <label class="ra-shortcut-item">
+                  <span>朗读当前选中文本</span>
+                  <input type="text" class="ra-input ra-shortcut-input" data-shortcut="readSelection" readonly>
+                </label>
+                <label class="ra-shortcut-item">
+                  <span>从鼠标所在句子连读</span>
+                  <input type="text" class="ra-input ra-shortcut-input" data-shortcut="readHoverContinuous" readonly>
+                </label>
+                <label class="ra-shortcut-item">
+                  <span>播放 / 暂停切换</span>
+                  <input type="text" class="ra-input ra-shortcut-input" data-shortcut="togglePlayPause" readonly>
+                </label>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             TAB 4: 正文提取与 SPA 同步 (Extraction & SPA)
+             ================================================================ -->
+        <section id="panel-extraction" class="ra-panel" role="tabpanel" hidden>
+          <header class="ra-panel-header">
+            <p class="ra-eyebrow">CONTENT EXTRACTION &amp; SPA SYNC</p>
+            <h2 class="ra-panel-title">正文提取与 SPA 动态页同步</h2>
+            <p class="ra-panel-desc">彻底解决中文文档站漏读侧边栏/目录 TOC，以及 React / Vue / Next.js 单页应用切页后继续朗读旧内容的顽疾。</p>
+          </header>
+
+          <!-- Extraction Mode 3-Card Picker -->
+          <div class="ra-card ra-section-card">
+            <h3 class="ra-card-title">网页文本提取范围</h3>
+            <p class="ra-card-sub">也可以在扩展弹窗快捷栏中随时一键切换。</p>
+
+            <div class="ra-choice-grid ra-choice-3 ra-mt-12" id="ext-mode-cards">
+              <button type="button" class="ra-choice-card" data-value="smart">
+                <span class="ra-choice-title">智能正文</span>
+                <span class="ra-choice-tag">默认推荐</span>
+                <span class="ra-choice-desc">针对中文排版与现代 SPA 深度优化，精准识别主体且不易漏段</span>
+              </button>
+              <button type="button" class="ra-choice-card" data-value="full">
+                <span class="ra-choice-title">全页含目录</span>
+                <span class="ra-choice-desc">包含主内容、侧边栏、目录 TOC 大纲与交互卡片，所见即所读</span>
+              </button>
+              <button type="button" class="ra-choice-card" data-value="main">
+                <span class="ra-choice-title">仅核心正文</span>
+                <span class="ra-choice-desc">严格锁定 &lt;main&gt; / &lt;article&gt; 主区域，彻底过滤周边信息</span>
+              </button>
+            </div>
+
+            <div class="ra-toggle-list ra-mt-16">
+              <div class="ra-toggle-row">
+                <div class="ra-toggle-copy">
+                  <span class="ra-field-label">包含导航与目录大纲（TOC / 侧边栏）</span>
+                  <p class="ra-card-sub">开启后在「智能正文」模式下也会保留侧栏与目录文本；「全页含目录」模式默认包含。</p>
+                </div>
+                <label class="ra-switch">
+                  <input type="checkbox" id="ext-include-nav">
+                  <span class="ra-switch-track"></span>
+                </label>
+              </div>
+
+              <div class="ra-toggle-row">
+                <div class="ra-toggle-copy">
+                  <span class="ra-field-label">提取时跳过代码块</span>
+                  <p class="ra-card-sub">自动过滤 &lt;pre&gt; / 代码编辑器区块，让技术文章听起来更顺滑自然。</p>
+                </div>
+                <label class="ra-switch">
+                  <input type="checkbox" id="ext-skip-code">
+                  <span class="ra-switch-track"></span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- SPA Dynamic Sync Strategy -->
+          <div class="ra-card ra-section-card">
+            <h3 class="ra-card-title">SPA 动态网页内容变化策略</h3>
+            <p class="ra-card-sub">当单页应用无刷新切换路由、切换文档章节或加载新对话时：</p>
+
+            <div class="ra-choice-grid ra-choice-3 ra-mt-12" id="ext-spa-strategy">
+              <button type="button" class="ra-choice-card" data-value="auto-reset">
+                <span class="ra-choice-title">自动失效旧缓存</span>
+                <span class="ra-choice-tag">默认推荐</span>
+                <span class="ra-choice-desc">标记旧内容已过期并在弹窗提示，下次点击播放直接抓取新页面</span>
+              </button>
+              <button type="button" class="ra-choice-card" data-value="auto-stop">
+                <span class="ra-choice-title">切页自动停止</span>
+                <span class="ra-choice-desc">检测到页面主内容大幅更新时，立刻停止当前朗读并释放旧文本</span>
+              </button>
+              <button type="button" class="ra-choice-card" data-value="manual">
+                <span class="ra-choice-title">仅手动刷新</span>
+                <span class="ra-choice-desc">保留当前播放进度，需要读取新页面时可点击弹窗顶部「重新抓取」按钮</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Custom CSS Selectors -->
+          <div class="ra-card ra-section-card">
+            <h3 class="ra-card-title">自定义 CSS 提取规则（高级）</h3>
+            <p class="ra-card-sub">每行或用英文逗号分隔多个 CSS 选择器，精准控制特定网站的朗读区域。</p>
+
+            <div class="ra-grid-2 ra-mt-12">
+              <div class="ra-form-field">
+                <label for="ext-custom-include" class="ra-field-label">额外包含的选择器</label>
+                <textarea id="ext-custom-include" class="ra-textarea ra-mono" rows="3" placeholder="例如：.toc-sidebar, .doc-outline, [data-testid='message']"></textarea>
+              </div>
+              <div class="ra-form-field">
+                <label for="ext-custom-exclude" class="ra-field-label">强制排除的选择器</label>
+                <textarea id="ext-custom-exclude" class="ra-textarea ra-mono" rows="3" placeholder="例如：.ads, .cookie-banner, .related-articles, footer"></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- Editorial Explainer Card -->
+          <div class="ra-explainer-card">
+            <div class="ra-explainer-badge">技术原理说明</div>
+            <h3 class="ra-explainer-title">让朗读内容与当前页面同步</h3>
+            <p>切换页面或步骤后，自动重新识别当前文字。支持中英文正文提取、全页与目录模式，并在朗读前校验页面内容。</p>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             TAB 5: 外观与站点规则 (Appearance & Site Rules)
+             ================================================================ -->
+        <section id="panel-appearance" class="ra-panel" role="tabpanel" hidden>
+          <header class="ra-panel-header">
+            <p class="ra-eyebrow">APPEARANCE &amp; SITE RULES</p>
+            <h2 class="ra-panel-title">外观主题与站点规则</h2>
+            <p class="ra-panel-desc">Anthropic 编辑部暖纸亮色与深炭黑暗色主题，实时同步扩展弹窗、设置工作室与网页内所有沉浸组件。</p>
+          </header>
+
+          <!-- Visual 3-Card Theme Picker -->
+          <div class="ra-card ra-section-card">
+            <h3 class="ra-card-title">主题外观</h3>
+            <div class="ra-theme-grid ra-mt-12" id="appearance-theme-picker">
+              <button type="button" class="ra-theme-card" data-theme-mode="light">
+                <div class="ra-theme-swatch ra-swatch-light" aria-hidden="true">
+                  <div class="sw-bar"><span></span><span></span></div>
+                  <div class="sw-card">
+                    <div class="sw-line sw-w70"></div>
+                    <div class="sw-line sw-accent"></div>
+                    <div class="sw-line sw-w50"></div>
+                  </div>
+                </div>
+                <div class="ra-theme-meta">
+                  <span class="ra-theme-name">暖纸亮色</span>
+                  <span class="ra-theme-hex">#FAF9F5 · Warm Paper</span>
+                </div>
+              </button>
+
+              <button type="button" class="ra-theme-card" data-theme-mode="dark">
+                <div class="ra-theme-swatch ra-swatch-dark" aria-hidden="true">
+                  <div class="sw-bar"><span></span><span></span></div>
+                  <div class="sw-card">
+                    <div class="sw-line sw-w70"></div>
+                    <div class="sw-line sw-accent"></div>
+                    <div class="sw-line sw-w50"></div>
+                  </div>
+                </div>
+                <div class="ra-theme-meta">
+                  <span class="ra-theme-name">深炭黑暗色</span>
+                  <span class="ra-theme-hex">#141413 · Deep Charcoal</span>
+                </div>
+              </button>
+
+              <button type="button" class="ra-theme-card" data-theme-mode="system">
+                <div class="ra-theme-swatch ra-swatch-system" aria-hidden="true">
+                  <div class="sw-half sw-half-light">
+                    <div class="sw-line sw-w70"></div>
+                    <div class="sw-line sw-accent"></div>
+                  </div>
+                  <div class="sw-half sw-half-dark">
+                    <div class="sw-line sw-w70"></div>
+                    <div class="sw-line sw-accent"></div>
+                  </div>
+                </div>
+                <div class="ra-theme-meta">
+                  <span class="ra-theme-name">跟随系统</span>
+                  <span class="ra-theme-hex">自动响应明暗切换</span>
+                </div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Typography & Popup Sizing -->
+          <div class="ra-card ra-section-card">
+            <h3 class="ra-card-title">阅读区字号与弹窗尺寸</h3>
+
+            <div class="ra-grid-2 ra-mt-12">
+              <div class="ra-form-field">
+                <div class="ra-field-label-row">
+                  <label for="app-font-size" class="ra-field-label">阅读高亮区字号</label>
+                  <span class="ra-value-pill" id="app-font-size-val">3 / 8</span>
+                </div>
+                <input type="range" id="app-font-size" class="ra-range" min="1" max="8" step="1" value="3">
+              </div>
+
+              <div class="ra-form-field">
+                <span class="ra-field-label">弹出窗口尺寸</span>
+                <div class="ra-segmented ra-segmented-full ra-mt-6" id="app-window-size">
+                  <button type="button" data-value="1">紧凑</button>
+                  <button type="button" data-value="2">标准</button>
+                  <button type="button" data-value="3">宽屏</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="ra-font-preview ra-mt-12" id="app-font-preview">
+              在暖纸与陶土橙的静谧配色中，<span class="ra-preview-active">逐句跟随声音的节奏展开阅读</span>，让双目从屏幕疲劳中舒缓下来。
+            </div>
+          </div>
+
+          <!-- Site Rules Manager -->
+          <div class="ra-card ra-section-card">
+            <h3 class="ra-card-title">按网站自定义沉浸规则</h3>
+            <p class="ra-card-sub">为特定域名（如邮箱、在线文档、后台管理系统）单独关闭沉浸式朗读或微调显示模式。</p>
+
+            <div class="ra-site-add-row ra-mt-12">
+              <input type="text" id="site-rule-domain" class="ra-input" placeholder="输入域名，例如 mail.google.com 或 github.com">
+              <select id="site-rule-preset" class="ra-select">
+                <option value="disabled">完全禁用沉浸功能</option>
+                <option value="no-paragraphs">关闭段落小喇叭</option>
+                <option value="hover-only">仅悬停显示小喇叭</option>
+                <option value="no-ball">仅关闭悬浮球</option>
+                <option value="no-selection">仅关闭划词浮窗</option>
+              </select>
+              <button type="button" id="btn-add-site-rule" class="ra-btn ra-btn-primary">添加规则</button>
+            </div>
+
+            <div id="site-rules-list" class="ra-site-rules-list ra-mt-12"></div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- ======================================================================
+       Custom TTS Profile Editor Modal / Drawer
+       ====================================================================== -->
+  <div id="custom-tts-editor-backdrop" class="ra-modal-backdrop" hidden>
+    <div class="ra-modal" role="dialog" aria-modal="true" aria-labelledby="editor-modal-title">
+      <div class="ra-modal-header">
+        <div>
+          <p class="ra-eyebrow" id="editor-provider-eyebrow">CUSTOM TTS PROFILE</p>
+          <h3 id="editor-modal-title" class="ra-modal-title">新建自定义 TTS API 配置</h3>
+        </div>
+        <button type="button" id="btn-close-editor" class="ra-btn ra-btn-ghost ra-btn-icon" aria-label="关闭">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="ra-modal-body">
+        <div id="editor-provider-hint" class="ra-provider-hint" hidden></div>
+
+        <div class="ra-grid-2">
+          <div class="ra-form-field">
+            <label for="ed-name" class="ra-field-label">配置名称 *</label>
+            <input type="text" id="ed-name" class="ra-input" placeholder="例如：硅基流动 CosyVoice2">
+          </div>
+          <div class="ra-form-field">
+            <label for="ed-provider" class="ra-field-label">服务商协议 *</label>
+            <select id="ed-provider" class="ra-select"></select>
+          </div>
+        </div>
+
+        <div class="ra-grid-2 ra-mt-12">
+          <div class="ra-form-field ra-col-span-2">
+            <label for="ed-base-url" class="ra-field-label">API 接口地址 (Base URL / Endpoint) *</label>
+            <input type="url" id="ed-base-url" class="ra-input ra-mono" placeholder="https://api.openai.com/v1/audio/speech">
+          </div>
+        </div>
+
+        <div class="ra-grid-2 ra-mt-12">
+          <div class="ra-form-field">
+            <label for="ed-api-key" class="ra-field-label">API Key / Token</label>
+            <div class="ra-password-wrap">
+              <input type="password" id="ed-api-key" class="ra-input ra-mono" autocomplete="off" placeholder="sk-...">
+              <button type="button" id="btn-toggle-apikey" class="ra-eye-btn" title="显示或隐藏 API Key" aria-label="显示或隐藏 API Key">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/>
+                  <circle cx="12" cy="12" r="3"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="ra-form-field">
+            <label for="ed-model" class="ra-field-label">模型名称 (Model)</label>
+            <input type="text" id="ed-model" class="ra-input ra-mono" placeholder="tts-1 / gpt-4o-mini-tts">
+          </div>
+        </div>
+
+        <!-- Provider-specific conditional fields -->
+        <div id="ed-extra-azure" class="ra-grid-2 ra-mt-12" hidden>
+          <div class="ra-form-field">
+            <label for="ed-region" class="ra-field-label">Azure Region (区域) *</label>
+            <input type="text" id="ed-region" class="ra-input ra-mono" placeholder="例如：eastasia / eastus / southeastasia">
+          </div>
+        </div>
+
+        <div id="ed-extra-minimax" class="ra-grid-2 ra-mt-12" hidden>
+          <div class="ra-form-field">
+            <label for="ed-group-id" class="ra-field-label">MiniMax GroupId *</label>
+            <input type="text" id="ed-group-id" class="ra-input ra-mono" placeholder="填入 MiniMax 控制台的 GroupId">
+          </div>
+        </div>
+
+        <div id="ed-extra-volcengine" class="ra-grid-2 ra-mt-12" hidden>
+          <div class="ra-form-field">
+            <label for="ed-app-id" class="ra-field-label">火山引擎 AppID *</label>
+            <input type="text" id="ed-app-id" class="ra-input ra-mono" placeholder="填入火山引擎语音合成 AppID">
+          </div>
+          <div class="ra-form-field">
+            <label for="ed-cluster" class="ra-field-label">Cluster (集群名)</label>
+            <input type="text" id="ed-cluster" class="ra-input ra-mono" placeholder="volcano_tts">
+          </div>
+        </div>
+
+        <div class="ra-grid-3 ra-mt-12">
+          <div class="ra-form-field">
+            <label for="ed-format" class="ra-field-label">音频格式</label>
+            <select id="ed-format" class="ra-select">
+              <option value="mp3">MP3 (通用推荐)</option>
+              <option value="wav">WAV (无损)</option>
+              <option value="opus">Opus (低流量)</option>
+              <option value="pcm">PCM</option>
+            </select>
+          </div>
+          <div class="ra-form-field">
+            <label for="ed-speed" class="ra-field-label">基础语速倍率</label>
+            <input type="number" id="ed-speed" class="ra-input" min="0.25" max="4" step="0.05" value="1">
+          </div>
+          <div class="ra-form-field">
+            <label for="ed-lang" class="ra-field-label">默认语言</label>
+            <input type="text" id="ed-lang" class="ra-input" placeholder="zh-CN" value="zh-CN">
+          </div>
+        </div>
+
+        <!-- Voices List Builder -->
+        <div class="ra-editor-section ra-mt-16">
+          <div class="ra-section-head">
+            <div>
+              <span class="ra-field-label">音色列表 (Voices) *</span>
+              <p class="ra-card-sub">可添加多个音色 ID 与友好显示名称，每个音色都会注册为可选语音。</p>
+            </div>
+            <button type="button" id="btn-add-voice-row" class="ra-btn ra-btn-sm">+ 添加音色</button>
+          </div>
+          <div id="ed-sample-voices" class="ra-sample-chips" hidden></div>
+          <div id="ed-voices-rows" class="ra-voices-rows ra-mt-8"></div>
+        </div>
+
+        <!-- Custom REST Builder -->
+        <div id="ed-custom-rest-section" class="ra-editor-section ra-mt-16" hidden>
+          <span class="ra-field-label">通用自定义 REST 请求模板</span>
+          <p class="ra-card-sub">点击下方占位符标签可直接插入光标位置。</p>
+
+          <div class="ra-placeholder-chips ra-mt-8" id="ed-placeholder-chips">
+            <button type="button" data-token="{{text}}">{{text}}</button>
+            <button type="button" data-token="{{voice}}">{{voice}}</button>
+            <button type="button" data-token="{{model}}">{{model}}</button>
+            <button type="button" data-token="{{speed}}">{{speed}}</button>
+            <button type="button" data-token="{{lang}}">{{lang}}</button>
+            <button type="button" data-token="{{format}}">{{format}}</button>
+            <button type="button" data-token="{{apiKey}}">{{apiKey}}</button>
+          </div>
+
+          <div class="ra-grid-3 ra-mt-12">
+            <div class="ra-form-field">
+              <label for="ed-rest-method" class="ra-field-label">HTTP 方法</label>
+              <select id="ed-rest-method" class="ra-select">
+                <option value="POST">POST</option>
+                <option value="GET">GET</option>
+              </select>
+            </div>
+            <div class="ra-form-field">
+              <label for="ed-rest-response-type" class="ra-field-label">响应类型</label>
+              <select id="ed-rest-response-type" class="ra-select">
+                <option value="audio">直接返回音频流 (Binary Audio)</option>
+                <option value="json-base64">JSON 中的 Base64 音频</option>
+                <option value="json-url">JSON 中的音频 URL</option>
+              </select>
+            </div>
+            <div class="ra-form-field">
+              <label for="ed-rest-mime" class="ra-field-label">音频 MIME</label>
+              <input type="text" id="ed-rest-mime" class="ra-input ra-mono" placeholder="audio/mpeg" value="audio/mpeg">
+            </div>
+          </div>
+
+          <div class="ra-form-field ra-mt-12" id="ed-rest-path-wrap">
+            <label for="ed-rest-response-path" class="ra-field-label">JSON 提取路径 (如 data.audio 或 audioContent)</label>
+            <input type="text" id="ed-rest-response-path" class="ra-input ra-mono" placeholder="data.audio">
+          </div>
+
+          <div class="ra-form-field ra-mt-12">
+            <label for="ed-rest-headers" class="ra-field-label">Headers JSON 模板</label>
+            <textarea id="ed-rest-headers" class="ra-textarea ra-mono" rows="3" placeholder='{"Authorization": "Bearer {{apiKey}}", "Content-Type": "application/json"}'></textarea>
+          </div>
+
+          <div class="ra-form-field ra-mt-12">
+            <label for="ed-rest-body" class="ra-field-label">Body JSON / 文本模板</label>
+            <textarea id="ed-rest-body" class="ra-textarea ra-mono" rows="5" placeholder='{"model": "{{model}}", "voice": "{{voice}}", "input": "{{text}}", "speed": {{speed}}}'></textarea>
+          </div>
+        </div>
+
+        <!-- Extra JSON Params -->
+        <div class="ra-form-field ra-mt-16">
+          <div class="ra-field-label-row">
+            <label for="ed-extra-params" class="ra-field-label">附加请求参数 JSON（可选）</label>
+            <span id="ed-extra-json-status" class="ra-json-status"></span>
+          </div>
+          <textarea id="ed-extra-params" class="ra-textarea ra-mono" rows="2" placeholder='例如：{"instructions": "温柔自然地朗读", "gain": 0}'></textarea>
+        </div>
+
+        <!-- Live Audition Box inside Editor -->
+        <div class="ra-audition-box ra-mt-16">
+          <div class="ra-audition-row">
+            <input type="text" id="ed-test-text" class="ra-input" value="你好，这是无障碍听读的语音试听测试。Welcome to accessible listening." placeholder="输入试听文本">
+            <button type="button" id="btn-editor-test" class="ra-btn ra-btn-soft">
+              在线试听测试
+            </button>
+          </div>
+          <div id="ed-test-result" class="ra-test-result" hidden></div>
+        </div>
+      </div>
+
+      <div class="ra-modal-footer">
+        <label class="ra-inline-check">
+          <input type="checkbox" id="ed-enabled" checked>
+          <span>保存后立即启用</span>
+        </label>
+        <div class="ra-modal-footer-actions">
+          <button type="button" id="btn-cancel-editor" class="ra-btn">取消</button>
+          <button type="button" id="btn-save-editor" class="ra-btn ra-btn-primary">保存配置</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="js/settings-context.js"></script>
+</body>
+</html>

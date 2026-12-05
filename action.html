@@ -1,0 +1,16 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>朗读设置 · 无障碍听读</title>
+<link rel="stylesheet" href="css/action.css"><script src="js/select-styles.js" defer></script><script src="js/action.js" defer></script></head>
+<body><header><img src="img/icon-32.png" width="30" height="30" alt=""><div><h1>朗读设置</h1><span>无障碍听读</span></div><button id="options" type="button" title="在新标签页打开完整设置">全部设置</button></header>
+<main><section class="web-settings" aria-label="网页逐句朗读">
+<label class="row main-switch" for="enabled"><span>网页逐句朗读<small>在原文后显示喇叭，点哪句读哪句</small></span><input id="enabled" type="checkbox" role="switch"></label>
+<p id="status" role="status" aria-live="polite">正在连接当前网页…</p>
+<div class="row"><label for="mode">喇叭显示</label><select id="mode"><option value="hover">悬停显示</option><option value="always">常驻</option></select></div>
+<label class="row" for="selection"><span>划词朗读</span><input id="selection" type="checkbox" role="switch"></label></section>
+<section aria-label="语音设置"><label for="voice" class="field-label">朗读语音</label><select id="voice"><option value="">自动选择语音</option></select>
+<label class="range-label" for="rate">语速<output id="rate-value">1×</output></label><input id="rate" type="range" min="0.5" max="2" step="0.05" value="1">
+<label class="range-label" for="volume">音量<output id="volume-value">100%</output></label><input id="volume" type="range" min="0" max="1" step="0.05" value="1"></section>
+<section class="tools" aria-label="阅读工具">
+<button class="tool" id="open-pdf" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 14h8M8 17h5"/></svg><span>PDF 阅读器<small>打开 PDF 文件或链接</small></span><span class="chevron" aria-hidden="true">›</span></button>
+<button class="tool" id="open-api" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg><span>自定义 TTS API<small>配置语音服务、模型与音色</small></span><span class="chevron" aria-hidden="true">›</span></button></section>
+<p id="error" role="alert" hidden></p></main><footer><button id="repair" type="button">重新连接网页</button><button id="stop" type="button">停止朗读</button></footer></body></html>

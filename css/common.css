@@ -1,0 +1,60 @@
+/* Shared baseline aligned with Anthropic Editorial Theme */
+body {
+  user-select: none;
+  font-family: var(--ra-font-sans, 'Poppins', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif);
+  font-size: 15px;
+  background-color: var(--ra-canvas, #faf9f5);
+  color: var(--ra-ink, #141413);
+  -webkit-font-smoothing: antialiased;
+}
+
+.material-icons {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 0;
+}
+
+.material-icons svg {
+  width: 1em;
+  height: 1em;
+  fill: currentColor;
+}
+
+.dark-mode {
+  color-scheme: dark;
+  background-color: var(--ra-canvas, #141413);
+  color: var(--ra-ink, #faf9f5);
+}
+
+.dark-mode .text-muted {
+  color: var(--ra-ink-muted, #b0aea5) !important;
+}
+
+.dark-mode .surface {
+  background-color: var(--ra-surface, #1c1b19);
+}
+
+.dark-mode .primary {
+  background-color: var(--ra-accent, #d97757);
+  color: #ffffff;
+}
+
+.dark-mode .secondary {
+  background-color: var(--ra-blue, #6a9bcc);
+  color: #141413;
+}
+
+.modal-backdrop {
+  display: none;
+}
+
+.link {
+  color: var(--ra-accent, #d97757);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.text-pre-wrap {
+  white-space: pre-wrap;
+}

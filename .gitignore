@@ -1,0 +1,41 @@
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Development and generated files
+node_modules/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+Thumbs.db
+# Ignore root build output while keeping bundled PDF.js runtime files
+/dist/
+/build/
+*.zip
+*.crx
+*.log
+
+# Local acceptance records can contain machine and browser profile information
+ACCEPTANCE_REPORT.md
+work/
+screenshots/
+test-results/
+playwright-report/
+
+# Local Python environments and editor state
+.venv/
+venv/
+.idea/
+.vscode/
+*.swp
+*.tmp
+*.bak
+
+# Coverage output
+.coverage
+htmlcov/
+coverage/

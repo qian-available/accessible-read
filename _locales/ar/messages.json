@@ -1,0 +1,305 @@
+{
+   "context_read_selection": {
+      "message": "قراءة النص المحدد بصوت عالٍ"
+   },
+   "error_add_permissions": {
+      "message": "تحتاج إلى منح Accessible Read [أذونات](request-permissions) إضافية لهذا الموقع"
+   },
+   "error_ajax_pdf": {
+      "message": "يرجى حفظ ملف PDF هذا على جهاز الكمبيوتر الخاص بك وفتحه داخل [عارض PDF](open-pdf-viewer) للقراءة بصوت عالٍ"
+   },
+   "error_chatgpt": {
+      "message": "انقر على أيقونة السماعة بجانب كل إجابة لقراءتها بصوت عالٍ"
+   },
+   "error_file_access": {
+      "message": "تحتاج إلى منح Accessible Read إذن الوصول إلى عناوين URL للملفات في [الإعدادات](open-extension-settings)"
+   },
+   "error_no_text": {
+      "message": "لم يتم العثور على نص للقراءة، حاول تحديد النص الذي تريد قراءته أولاً"
+   },
+   "error_no_voice": {
+      "message": "اللغة غير مدعومة '{lang}'"
+   },
+   "error_page_unreadable": {
+      "message": "لا يمكن قراءة هذا الموقع بصوت عالٍ"
+   },
+   "error_upload_pdf": {
+      "message": "يرجى استخدام النموذج لتحميل ملف PDF الخاص بك للقراءة بصوت عالٍ"
+   },
+   "error_voice_unavailable": {
+      "message": "الصوت غير متوفر، يرجى اختيار صوت آخر"
+   },
+   "extension_description": {
+      "message": "اقرأ مقالة صفحة الويب الحالية بصوت عالٍ بنقرة واحدة، باستخدام تحويل النص إلى كلام. يدعم أكثر من 40 لغة."
+   },
+   "extension_name": {
+      "message": "Accessible Read"
+   },
+   "extension_short_name": {
+      "message": "Accessible Read"
+   },
+   "languages_back_button": {
+      "message": "العودة إلى الخيارات"
+   },
+   "languages_heading": {
+      "message": "خيارات اللغة"
+   },
+   "options_add_more_languages": {
+      "message": "إضافة المزيد من اللغات..."
+   },
+   "options_audio_playback": {
+      "message": "تشغيل الصوت"
+   },
+   "options_audio_playback_embedded": {
+      "message": "في الصفحة"
+   },
+   "options_audio_playback_standalone": {
+      "message": "استخدام علامة تبويب منفصلة"
+   },
+   "options_heading": {
+      "message": "الخيارات"
+   },
+   "options_highlighting_off": {
+      "message": "إيقاف"
+   },
+   "options_highlighting_popup": {
+      "message": "عرض في نافذة منبثقة"
+   },
+   "options_highlighting_reader": {
+      "message": "عرض في وضع القراءة"
+   },
+   "options_highlighting_window": {
+      "message": "عرض في نافذة منفصلة"
+   },
+   "options_hotkeys_link": {
+      "message": "تعديل مفاتيح الاختصار"
+   },
+   "options_pitch_label": {
+      "message": "درجة الصوت"
+   },
+   "options_rate_information": {
+      "message": "معلومات السرعة"
+   },
+   "options_rate_label": {
+      "message": "السرعة"
+   },
+   "options_rate_warning": {
+      "message": "ملاحظة: قد لا تعمل بعض الأصوات بسرعة عالية."
+   },
+   "options_reset_button": {
+      "message": "إعادة تعيين"
+   },
+   "options_show_highlighting": {
+      "message": "تمييز النص"
+   },
+   "options_stop_button": {
+      "message": "إيقاف"
+   },
+   "options_test_button": {
+      "message": "اختبار"
+   },
+   "options_voice_information": {
+      "message": "معلومات الصوت"
+   },
+   "options_voice_label": {
+      "message": "الصوت"
+   },
+   "options_voicegroup_additional": {
+      "message": "أصوات إضافية"
+   },
+   "options_voicegroup_offline": {
+      "message": "الأصوات غير المتصلة"
+   },
+   "options_voicegroup_standard": {
+      "message": "الأصوات القياسية"
+   },
+   "options_volume_label": {
+      "message": "مستوى الصوت"
+   },
+   "playback_status_cloud": {
+      "message": "سحابية"
+   },
+   "playback_status_detected_language": {
+      "message": "اللغة المكتشفة: $value$",
+      "placeholders": {
+         "value": {
+            "content": "$1"
+         }
+      }
+   },
+   "playback_status_faster": {
+      "message": "أسرع"
+   },
+   "playback_status_larger_popup": {
+      "message": "تكبير النافذة المنبثقة"
+   },
+   "playback_status_larger_text": {
+      "message": "تكبير النص"
+   },
+   "playback_status_less_than_minute": {
+      "message": "أقل من دقيقة"
+   },
+   "playback_status_loading": {
+      "message": "جارٍ التحميل…"
+   },
+   "playback_status_loading_engine": {
+      "message": "جارٍ تحميل $value$…",
+      "placeholders": {
+         "value": {
+            "content": "$1"
+         }
+      }
+   },
+   "playback_status_minutes_left": {
+      "message": "متبقٍ نحو $value$ دقيقة",
+      "placeholders": {
+         "value": {
+            "content": "$1"
+         }
+      }
+   },
+   "playback_status_offline": {
+      "message": "دون اتصال"
+   },
+   "playback_status_paused": {
+      "message": "متوقف مؤقتًا"
+   },
+   "playback_status_preparing_voice": {
+      "message": "جارٍ تجهيز الصوت…"
+   },
+   "playback_status_processing": {
+      "message": "المعالجة: $value$",
+      "placeholders": {
+         "value": {
+            "content": "$1"
+         }
+      }
+   },
+   "playback_status_reading_controls": {
+      "message": "أدوات القراءة"
+   },
+   "playback_status_reading_language": {
+      "message": "لغة القراءة: $value$",
+      "placeholders": {
+         "value": {
+            "content": "$1"
+         }
+      }
+   },
+   "playback_status_slower": {
+      "message": "أبطأ"
+   },
+   "playback_status_smaller_popup": {
+      "message": "تصغير النافذة المنبثقة"
+   },
+   "playback_status_smaller_text": {
+      "message": "تصغير النص"
+   },
+   "playback_status_toggle_dark_mode": {
+      "message": "تبديل الوضع الداكن"
+   },
+   "playback_status_unavailable": {
+      "message": "غير متاح"
+   },
+   "playback_status_voice": {
+      "message": "الصوت: $value$",
+      "placeholders": {
+         "value": {
+            "content": "$1"
+         }
+      }
+   },
+   "player_hidethistab_dialog_body": {
+      "message": "إذا أخفيت علامة التبويب هذه، سيقوم Accessible Read بتشغيل الصوت داخل صفحة الويب الحالية. هذا يعني أن الانتقال بعيداً عن الصفحة سيؤدي إلى توقف الكلام.\n\n(يمكن التراجع عن هذا الإعداد من صفحة خيارات الإضافة)"
+   },
+   "player_hidethistab_dialog_cancel_button": {
+      "message": "إلغاء"
+   },
+   "player_hidethistab_dialog_ok_button": {
+      "message": "إخفاء"
+   },
+   "player_hidethistab_dialog_title": {
+      "message": "إخفاء علامة التبويب هذه؟"
+   },
+   "player_hidethistab_link": {
+      "message": "إخفاء علامة التبويب هذه"
+   },
+   "player_permission_dialog_body": {
+      "message": "السماح لـ Accessible Read بتشغيل الصوت؟"
+   },
+   "player_permission_dialog_ok_button": {
+      "message": "السماح"
+   },
+   "player_permission_dialog_title": {
+      "message": "طلب إذن"
+   },
+   "player_tab_explanation": {
+      "message": "يستخدم Accessible Read علامة التبويب هذه لتشغيل الصوت. ستُغلق علامة التبويب هذه تلقائياً بعد 5 دقائق من عدم النشاط."
+   },
+   "reader_by": {
+      "message": "بقلم $author$",
+      "placeholders": {
+         "author": {
+            "content": "$1",
+            "example": "Jane Doe"
+         }
+      }
+   },
+   "reader_close": {
+      "message": "إغلاق"
+   },
+   "reader_display_settings": {
+      "message": "إعدادات العرض"
+   },
+   "reader_expand": {
+      "message": "توسيع"
+   },
+   "reader_forward": {
+      "message": "تقديم"
+   },
+   "reader_pause": {
+      "message": "إيقاف مؤقت"
+   },
+   "reader_play": {
+      "message": "تشغيل"
+   },
+   "reader_rewind": {
+      "message": "إرجاع"
+   },
+   "reader_sans": {
+      "message": "بلا تذييل"
+   },
+   "reader_serif": {
+      "message": "مذيّل"
+   },
+   "reader_settings": {
+      "message": "الإعدادات"
+   },
+   "reader_size_large": {
+      "message": "كبير"
+   },
+   "reader_size_medium": {
+      "message": "متوسط"
+   },
+   "reader_size_small": {
+      "message": "صغير"
+   },
+   "reader_stop": {
+      "message": "إيقاف"
+   },
+   "reader_text_size": {
+      "message": "حجم النص"
+   },
+   "reader_theme": {
+      "message": "السمة"
+   },
+   "reader_theme_dark": {
+      "message": "داكن"
+   },
+   "reader_theme_light": {
+      "message": "فاتح"
+   },
+   "reader_typography": {
+      "message": "الخط"
+   }
+}

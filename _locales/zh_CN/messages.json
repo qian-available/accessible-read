@@ -1,0 +1,481 @@
+{
+   "advanced_back_to_options": {
+      "message": "← 返回设置工作室"
+   },
+   "advanced_word_replacements_error_duplicate": {
+      "message": "第 $LINE$ 行：“$WORD$” 已在第 $FIRST_LINE$ 行配置过",
+      "placeholders": {
+         "first_line": {
+            "content": "$3",
+            "example": "2"
+         },
+         "line": {
+            "content": "$1",
+            "example": "5"
+         },
+         "word": {
+            "content": "$2",
+            "example": "GIF"
+         }
+      }
+   },
+   "advanced_word_replacements_error_missing_word": {
+      "message": "第 $LINE$ 行：请在“=”前填写需要查找的词语",
+      "placeholders": {
+         "line": {
+            "content": "$1",
+            "example": "3"
+         }
+      }
+   },
+   "advanced_word_replacements_error_regex": {
+      "message": "第 $LINE$ 行：无效的正则表达式",
+      "placeholders": {
+         "line": {
+            "content": "$1",
+            "example": "3"
+         }
+      }
+   },
+   "advanced_word_replacements_error_separator": {
+      "message": "第 $LINE$ 行：缺少“=”分隔符",
+      "placeholders": {
+         "line": {
+            "content": "$1",
+            "example": "3"
+         }
+      }
+   },
+   "advanced_word_replacements_help": {
+      "message": "词句替换使用说明"
+   },
+   "advanced_word_replacements_save_failed": {
+      "message": "保存失败"
+   },
+   "advanced_word_replacements_saved": {
+      "message": "已保存"
+   },
+   "advanced_word_replacements_saving": {
+      "message": "正在保存…"
+   },
+   "advanced_word_replacements_title": {
+      "message": "词句替换规则"
+   },
+   "context_read_selection": {
+      "message": "朗读所选文本"
+   },
+   "error_add_permissions": {
+      "message": "您需要授予 无障碍听读 此网站的额外[权限](request-permissions)"
+   },
+   "error_ajax_pdf": {
+      "message": "请将此 PDF 文件保存到您的计算机并在此 [PDF 查看器](open-pdf-viewer) 中打开它以大声朗读"
+   },
+   "error_chatgpt": {
+      "message": "点击每个回答旁边的扬声器图标进行朗读"
+   },
+   "error_file_access": {
+      "message": "您需要在扩展 [设置](open-extension-settings) 中授予对文件 URL 的访问权限"
+   },
+   "error_no_text": {
+      "message": "没有找到可朗读的文字，可尝试切换为「全页含目录」或划词朗读"
+   },
+   "error_no_voice": {
+      "message": "不支持语言 '{lang}'"
+   },
+   "error_page_unreadable": {
+      "message": "不能大声朗读这个网站"
+   },
+   "error_upload_pdf": {
+      "message": "使用表格上传您的 PDF 文件进行朗读"
+   },
+   "error_voice_unavailable": {
+      "message": "语音不可用，请选择另一个语音"
+   },
+   "extension_description": {
+      "message": "支持网页逐句朗读、划词朗读、本地 PDF 阅读、自定义 TTS API 与系统语音。"
+   },
+   "extension_name": {
+      "message": "无障碍听读"
+   },
+   "extension_short_name": {
+      "message": "无障碍听读"
+   },
+   "languages_back_button": {
+      "message": "返回设置"
+   },
+   "languages_heading": {
+      "message": "语言选项"
+   },
+   "options_add_more_languages": {
+      "message": "添加更多语言"
+   },
+   "options_audio_playback": {
+      "message": "音频播放方式"
+   },
+   "options_audio_playback_embedded": {
+      "message": "在当前页面内"
+   },
+   "options_audio_playback_standalone": {
+      "message": "使用独立后台标签页"
+   },
+   "options_enable_natural_voices": {
+      "message": "启用 Google Natural 语音..."
+   },
+   "options_heading": {
+      "message": "设置工作室"
+   },
+   "options_highlighting_off": {
+      "message": "关闭"
+   },
+   "options_highlighting_popup": {
+      "message": "在弹出窗口中显示"
+   },
+   "options_highlighting_reader": {
+      "message": "在沉浸阅读模式中显示"
+   },
+   "options_highlighting_window": {
+      "message": "在独立浮动窗口中显示"
+   },
+   "options_hotkeys_link": {
+      "message": "编辑浏览器快捷键"
+   },
+   "options_pitch_label": {
+      "message": "朗读音调"
+   },
+   "options_rate_information": {
+      "message": "语速信息"
+   },
+   "options_rate_label": {
+      "message": "朗读速度"
+   },
+   "options_rate_warning": {
+      "message": "注意：部分系统语音在超过 2.0× 倍速时可能不稳定。"
+   },
+   "options_reset_button": {
+      "message": "重设基础参数"
+   },
+   "options_show_highlighting": {
+      "message": "标示朗读文本"
+   },
+   "options_stop_button": {
+      "message": "停止试听"
+   },
+   "options_test_button": {
+      "message": "试听当前语音"
+   },
+   "options_voice_information": {
+      "message": "语音信息"
+   },
+   "options_voice_label": {
+      "message": "朗读语音"
+   },
+   "options_voicegroup_additional": {
+      "message": "更多语音"
+   },
+   "options_voicegroup_offline": {
+      "message": "离线语音"
+   },
+   "options_voicegroup_standard": {
+      "message": "标准语音"
+   },
+   "options_volume_label": {
+      "message": "朗读音量"
+   },
+   "playback_status_cloud": {
+      "message": "云端"
+   },
+   "playback_status_detected_language": {
+      "message": "检测到的语言：$value$",
+      "placeholders": {
+         "value": {
+            "content": "$1"
+         }
+      }
+   },
+   "playback_status_faster": {
+      "message": "加速"
+   },
+   "playback_status_larger_popup": {
+      "message": "放大弹出窗口"
+   },
+   "playback_status_larger_text": {
+      "message": "放大文字"
+   },
+   "playback_status_less_than_minute": {
+      "message": "剩余不到 1 分钟"
+   },
+   "playback_status_loading": {
+      "message": "正在加载…"
+   },
+   "playback_status_loading_engine": {
+      "message": "正在加载 $value$…",
+      "placeholders": {
+         "value": {
+            "content": "$1"
+         }
+      }
+   },
+   "playback_status_minutes_left": {
+      "message": "剩余约 $value$ 分钟",
+      "placeholders": {
+         "value": {
+            "content": "$1"
+         }
+      }
+   },
+   "playback_status_offline": {
+      "message": "离线"
+   },
+   "playback_status_paused": {
+      "message": "已暂停"
+   },
+   "playback_status_preparing_voice": {
+      "message": "正在准备语音…"
+   },
+   "playback_status_processing": {
+      "message": "处理方式：$value$",
+      "placeholders": {
+         "value": {
+            "content": "$1"
+         }
+      }
+   },
+   "playback_status_reading_controls": {
+      "message": "阅读显示控件"
+   },
+   "playback_status_reading_language": {
+      "message": "朗读语言：$value$",
+      "placeholders": {
+         "value": {
+            "content": "$1"
+         }
+      }
+   },
+   "playback_status_slower": {
+      "message": "减速"
+   },
+   "playback_status_smaller_popup": {
+      "message": "缩小弹出窗口"
+   },
+   "playback_status_smaller_text": {
+      "message": "缩小文字"
+   },
+   "playback_status_toggle_dark_mode": {
+      "message": "切换深浅主题"
+   },
+   "playback_status_unavailable": {
+      "message": "不可用"
+   },
+   "playback_status_voice": {
+      "message": "语音：$value$",
+      "placeholders": {
+         "value": {
+            "content": "$1"
+         }
+      }
+   },
+   "player_hidethistab_dialog_body": {
+      "message": "如果隐藏此选项卡，无障碍听读 将在当前网页内播放音频。这意味着离开页面将导致语音停止。（此设置可以从扩展选项页面恢复）"
+   },
+   "player_hidethistab_dialog_cancel_button": {
+      "message": "取消"
+   },
+   "player_hidethistab_dialog_ok_button": {
+      "message": "隐藏"
+   },
+   "player_hidethistab_dialog_title": {
+      "message": "隐藏此选项卡？"
+   },
+   "player_hidethistab_link": {
+      "message": "隐藏此选项卡"
+   },
+   "player_permission_dialog_body": {
+      "message": "允许 无障碍听读 播放音频吗？"
+   },
+   "player_permission_dialog_ok_button": {
+      "message": "允许"
+   },
+   "player_permission_dialog_title": {
+      "message": "请求许可"
+   },
+   "player_tab_explanation": {
+      "message": "无障碍听读 使用此选项卡进行音频播放。此选项卡将在 5 分钟无活动后自动关闭。"
+   },
+   "reader_by": {
+      "message": "作者：$author$",
+      "placeholders": {
+         "author": {
+            "content": "$1",
+            "example": "Jane Doe"
+         }
+      }
+   },
+   "reader_close": {
+      "message": "关闭"
+   },
+   "reader_display_settings": {
+      "message": "显示设置"
+   },
+   "reader_expand": {
+      "message": "展开"
+   },
+   "reader_forward": {
+      "message": "快进"
+   },
+   "reader_pause": {
+      "message": "暂停"
+   },
+   "reader_play": {
+      "message": "播放"
+   },
+   "reader_rewind": {
+      "message": "快退"
+   },
+   "reader_sans": {
+      "message": "无衬线"
+   },
+   "reader_serif": {
+      "message": "衬线"
+   },
+   "reader_settings": {
+      "message": "设置"
+   },
+   "reader_size_large": {
+      "message": "大"
+   },
+   "reader_size_medium": {
+      "message": "中"
+   },
+   "reader_size_small": {
+      "message": "小"
+   },
+   "reader_stop": {
+      "message": "停止"
+   },
+   "reader_text_size": {
+      "message": "文字大小"
+   },
+   "reader_theme": {
+      "message": "主题"
+   },
+   "reader_theme_dark": {
+      "message": "深炭"
+   },
+   "reader_theme_light": {
+      "message": "暖纸"
+   },
+   "reader_typography": {
+      "message": "字体"
+   },
+   "studio_refresh_dom": {
+      "message": "重新抓取当前页"
+   },
+   "studio_stale_notice": {
+      "message": "检测到网页内容已更新"
+   },
+   "studio_read_latest": {
+      "message": "朗读最新内容"
+   },
+   "wr_actions": {
+      "message": "操作"
+   },
+   "wr_add": {
+      "message": "添加"
+   },
+   "wr_cancel": {
+      "message": "取消"
+   },
+   "wr_delete": {
+      "message": "删除规则"
+   },
+   "wr_deleted": {
+      "message": "规则已删除。"
+   },
+   "wr_duplicate": {
+      "message": "已存在相同匹配类型和查找内容的规则。"
+   },
+   "wr_edit": {
+      "message": "编辑规则"
+   },
+   "wr_empty": {
+      "message": "“替换为”留空表示朗读时跳过该内容。"
+   },
+   "wr_example_abbreviation": {
+      "message": "展开英文缩写"
+   },
+   "wr_example_capture": {
+      "message": "$$1 千克"
+   },
+   "wr_example_empty": {
+      "message": "留空跳过"
+   },
+   "wr_example_pronunciation": {
+      "message": "修正专有名词读音"
+   },
+   "wr_example_references": {
+      "message": "跳过角标引用，如 [12]"
+   },
+   "wr_example_result": {
+      "message": "会将 “5kg” 朗读为 “5 千克”。"
+   },
+   "wr_example_units": {
+      "message": "将数字后的单位展开"
+   },
+   "wr_existing_invalid": {
+      "message": "此规则无效或重复，已被忽略。请编辑或删除。"
+   },
+   "wr_find": {
+      "message": "查找内容"
+   },
+   "wr_help_examples": {
+      "message": "常见示例"
+   },
+   "wr_help_matching": {
+      "message": "匹配方式"
+   },
+   "wr_help_matching_body": {
+      "message": "纯文本按整词或短语匹配（不区分大小写）；正则区分大小写，直接填写表达式即可，无需前后加 / 斜杠。"
+   },
+   "wr_help_order": {
+      "message": "执行顺序"
+   },
+   "wr_help_order_body": {
+      "message": "先执行纯文本规则（优先较长匹配），再从上到下依次执行正则规则。正则替换支持 $$1、$$2 等捕获组。"
+   },
+   "wr_help_patterns": {
+      "message": "编写正则"
+   },
+   "wr_help_patterns_body": {
+      "message": "只需输入 JavaScript 正则表达式主体（不要包含首尾斜杠或标志位），并用简短句子测试效果。"
+   },
+   "wr_invalid": {
+      "message": "正则表达式无效，请检查语法。"
+   },
+   "wr_regex": {
+      "message": "正则"
+   },
+   "wr_remove": {
+      "message": "（跳过）"
+   },
+   "wr_replace": {
+      "message": "替换为"
+   },
+   "wr_required": {
+      "message": "请输入要查找的文本或表达式。"
+   },
+   "wr_retry": {
+      "message": "重试"
+   },
+   "wr_save": {
+      "message": "保存"
+   },
+   "wr_text": {
+      "message": "纯文本"
+   },
+   "wr_type": {
+      "message": "匹配类型"
+   },
+   "wr_undo": {
+      "message": "撤销"
+   }
+}

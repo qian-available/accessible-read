@@ -1,0 +1,305 @@
+{
+   "context_read_selection": {
+      "message": "चयनित टेक्स्ट जोर से पढ़ें"
+   },
+   "error_add_permissions": {
+      "message": "आपको इस वेबसाइट के लिए Accessible Read को अतिरिक्त [अनुमतियां](request-permissions) प्रदान करनी होंगी"
+   },
+   "error_ajax_pdf": {
+      "message": "कृपया इस PDF फ़ाइल को अपने कंप्यूटर पर सहेजें और जोर से पढ़ने के लिए इसे इस [PDF व्यूअर](open-pdf-viewer) में खोलें"
+   },
+   "error_chatgpt": {
+      "message": "इसे जोर से पढ़ने के लिए प्रत्येक उत्तर के बगल में स्पीकर आइकन पर क्लिक करें"
+   },
+   "error_file_access": {
+      "message": "आपको एक्सटेंशन [सेटिंग्स](open-extension-settings) में फ़ाइल URL तक Accessible Read की पहुंच प्रदान करनी होगी"
+   },
+   "error_no_text": {
+      "message": "पढ़ने के लिए कोई टेक्स्ट नहीं मिला, पहले वह टेक्स्ट चुनने का प्रयास करें जिसे आप पढ़ना चाहते हैं"
+   },
+   "error_no_voice": {
+      "message": "भाषा समर्थित नहीं है '{lang}'"
+   },
+   "error_page_unreadable": {
+      "message": "इस वेबसाइट को जोर से नहीं पढ़ सकते"
+   },
+   "error_upload_pdf": {
+      "message": "कृपया जोर से पढ़ने के लिए अपनी PDF फ़ाइल अपलोड करने के लिए फॉर्म का उपयोग करें"
+   },
+   "error_voice_unavailable": {
+      "message": "आवाज़ उपलब्ध नहीं है, कृपया कोई अन्य चुनें"
+   },
+   "extension_description": {
+      "message": "एक क्लिक में वर्तमान वेब-पेज लेख को टेक्स्ट टू स्पीच का उपयोग करके जोर से पढ़ें। 40+ भाषाओं का समर्थन करता है।"
+   },
+   "extension_name": {
+      "message": "Accessible Read"
+   },
+   "extension_short_name": {
+      "message": "Accessible Read"
+   },
+   "languages_back_button": {
+      "message": "विकल्पों पर वापस जाएं"
+   },
+   "languages_heading": {
+      "message": "भाषा विकल्प"
+   },
+   "options_add_more_languages": {
+      "message": "अधिक भाषाएं जोड़ें..."
+   },
+   "options_audio_playback": {
+      "message": "ऑडियो प्लेबैक"
+   },
+   "options_audio_playback_embedded": {
+      "message": "पेज में"
+   },
+   "options_audio_playback_standalone": {
+      "message": "अलग टैब का उपयोग करें"
+   },
+   "options_heading": {
+      "message": "विकल्प"
+   },
+   "options_highlighting_off": {
+      "message": "बंद करें"
+   },
+   "options_highlighting_popup": {
+      "message": "पॉपअप में दिखाएं"
+   },
+   "options_highlighting_reader": {
+      "message": "रीडर मोड में दिखाएँ"
+   },
+   "options_highlighting_window": {
+      "message": "अलग विंडो में दिखाएं"
+   },
+   "options_hotkeys_link": {
+      "message": "शॉर्टकट कुंजियां संपादित करें"
+   },
+   "options_pitch_label": {
+      "message": "पिच"
+   },
+   "options_rate_information": {
+      "message": "गति की जानकारी"
+   },
+   "options_rate_label": {
+      "message": "गति"
+   },
+   "options_rate_warning": {
+      "message": "नोट: कुछ आवाज़ें उच्च गति पर काम नहीं कर सकती हैं।"
+   },
+   "options_reset_button": {
+      "message": "रीसेट"
+   },
+   "options_show_highlighting": {
+      "message": "टेक्स्ट हाइलाइटिंग"
+   },
+   "options_stop_button": {
+      "message": "रोकें"
+   },
+   "options_test_button": {
+      "message": "टेस्ट"
+   },
+   "options_voice_information": {
+      "message": "आवाज़ की जानकारी"
+   },
+   "options_voice_label": {
+      "message": "आवाज़"
+   },
+   "options_voicegroup_additional": {
+      "message": "अतिरिक्त आवाज़ें"
+   },
+   "options_voicegroup_offline": {
+      "message": "ऑफ़लाइन आवाज़ें"
+   },
+   "options_voicegroup_standard": {
+      "message": "मानक आवाज़ें"
+   },
+   "options_volume_label": {
+      "message": "वॉल्यूम"
+   },
+   "playback_status_cloud": {
+      "message": "क्लाउड"
+   },
+   "playback_status_detected_language": {
+      "message": "पहचानी गई भाषा: $value$",
+      "placeholders": {
+         "value": {
+            "content": "$1"
+         }
+      }
+   },
+   "playback_status_faster": {
+      "message": "तेज़"
+   },
+   "playback_status_larger_popup": {
+      "message": "पॉपअप बड़ा करें"
+   },
+   "playback_status_larger_text": {
+      "message": "टेक्स्ट का आकार बढ़ाएँ"
+   },
+   "playback_status_less_than_minute": {
+      "message": "1 मिनट से कम"
+   },
+   "playback_status_loading": {
+      "message": "लोड हो रहा है…"
+   },
+   "playback_status_loading_engine": {
+      "message": "$value$ लोड हो रहा है…",
+      "placeholders": {
+         "value": {
+            "content": "$1"
+         }
+      }
+   },
+   "playback_status_minutes_left": {
+      "message": "लगभग $value$ मिनट बाकी",
+      "placeholders": {
+         "value": {
+            "content": "$1"
+         }
+      }
+   },
+   "playback_status_offline": {
+      "message": "ऑफ़लाइन"
+   },
+   "playback_status_paused": {
+      "message": "रुका हुआ"
+   },
+   "playback_status_preparing_voice": {
+      "message": "आवाज़ तैयार हो रही है…"
+   },
+   "playback_status_processing": {
+      "message": "प्रोसेसिंग: $value$",
+      "placeholders": {
+         "value": {
+            "content": "$1"
+         }
+      }
+   },
+   "playback_status_reading_controls": {
+      "message": "पढ़ने के नियंत्रण"
+   },
+   "playback_status_reading_language": {
+      "message": "पढ़ने की भाषा: $value$",
+      "placeholders": {
+         "value": {
+            "content": "$1"
+         }
+      }
+   },
+   "playback_status_slower": {
+      "message": "धीमा"
+   },
+   "playback_status_smaller_popup": {
+      "message": "पॉपअप छोटा करें"
+   },
+   "playback_status_smaller_text": {
+      "message": "टेक्स्ट का आकार घटाएँ"
+   },
+   "playback_status_toggle_dark_mode": {
+      "message": "डार्क मोड बदलें"
+   },
+   "playback_status_unavailable": {
+      "message": "उपलब्ध नहीं"
+   },
+   "playback_status_voice": {
+      "message": "आवाज़: $value$",
+      "placeholders": {
+         "value": {
+            "content": "$1"
+         }
+      }
+   },
+   "player_hidethistab_dialog_body": {
+      "message": "यदि आप इस टैब को छुपाते हैं, तो Accessible Read वर्तमान वेबपेज के अंदर ऑडियो चलाएगा। इसका मतलब है कि पेज से दूर जाने पर स्पीच रुक जाएगी।\n\n(इस सेटिंग को एक्सटेंशन विकल्प पेज से वापस किया जा सकता है)"
+   },
+   "player_hidethistab_dialog_cancel_button": {
+      "message": "रद्द करें"
+   },
+   "player_hidethistab_dialog_ok_button": {
+      "message": "छुपाएं"
+   },
+   "player_hidethistab_dialog_title": {
+      "message": "इस टैब को छुपाएं?"
+   },
+   "player_hidethistab_link": {
+      "message": "इस टैब को छुपाएं"
+   },
+   "player_permission_dialog_body": {
+      "message": "Accessible Read को ऑडियो चलाने की अनुमति दें?"
+   },
+   "player_permission_dialog_ok_button": {
+      "message": "अनुमति दें"
+   },
+   "player_permission_dialog_title": {
+      "message": "अनुमति का अनुरोध"
+   },
+   "player_tab_explanation": {
+      "message": "Accessible Read इस टैब का उपयोग ऑडियो प्लेबैक के लिए करता है। यह टैब 5 मिनट की निष्क्रियता के बाद स्वचालित रूप से बंद हो जाएगा।"
+   },
+   "reader_by": {
+      "message": "लेखक: $author$",
+      "placeholders": {
+         "author": {
+            "content": "$1",
+            "example": "Jane Doe"
+         }
+      }
+   },
+   "reader_close": {
+      "message": "बंद करें"
+   },
+   "reader_display_settings": {
+      "message": "प्रदर्शन सेटिंग्स"
+   },
+   "reader_expand": {
+      "message": "बड़ा करें"
+   },
+   "reader_forward": {
+      "message": "आगे"
+   },
+   "reader_pause": {
+      "message": "रोकें"
+   },
+   "reader_play": {
+      "message": "चलाएँ"
+   },
+   "reader_rewind": {
+      "message": "पीछे"
+   },
+   "reader_sans": {
+      "message": "सैंस"
+   },
+   "reader_serif": {
+      "message": "सेरिफ़"
+   },
+   "reader_settings": {
+      "message": "सेटिंग्स"
+   },
+   "reader_size_large": {
+      "message": "बड़ा"
+   },
+   "reader_size_medium": {
+      "message": "मध्यम"
+   },
+   "reader_size_small": {
+      "message": "छोटा"
+   },
+   "reader_stop": {
+      "message": "बंद करें"
+   },
+   "reader_text_size": {
+      "message": "टेक्स्ट का आकार"
+   },
+   "reader_theme": {
+      "message": "थीम"
+   },
+   "reader_theme_dark": {
+      "message": "गहरी"
+   },
+   "reader_theme_light": {
+      "message": "हल्की"
+   },
+   "reader_typography": {
+      "message": "टाइपोग्राफी"
+   }
+}

@@ -1,0 +1,305 @@
+{
+   "context_read_selection": {
+      "message": "Geselecteerde tekst hardop voorlezen"
+   },
+   "error_add_permissions": {
+      "message": "U moet Accessible Read extra [machtigingen](request-permissions) geven voor deze website"
+   },
+   "error_ajax_pdf": {
+      "message": "Sla dit PDF-bestand op uw computer op en open het in deze [PDF-viewer](open-pdf-viewer) om hardop voor te lezen"
+   },
+   "error_chatgpt": {
+      "message": "Klik op het luidsprekerpictogram naast elk antwoord om het hardop voor te lezen"
+   },
+   "error_file_access": {
+      "message": "U moet Accessible Read toegang geven tot bestands-URL's in de extensie [instellingen](open-extension-settings)"
+   },
+   "error_no_text": {
+      "message": "Geen tekst gevonden om voor te lezen, probeer eerst de tekst te selecteren die u wilt lezen"
+   },
+   "error_no_voice": {
+      "message": "Taal niet ondersteund '{lang}'"
+   },
+   "error_page_unreadable": {
+      "message": "Kan deze website niet hardop voorlezen"
+   },
+   "error_upload_pdf": {
+      "message": "Gebruik het formulier om uw PDF-bestand te uploaden voor voorlezen"
+   },
+   "error_voice_unavailable": {
+      "message": "Stem niet beschikbaar, kies een andere"
+   },
+   "extension_description": {
+      "message": "Lees het huidige webpagina-artikel hardop voor met één klik, met tekst naar spraak. Ondersteunt meer dan 40 talen."
+   },
+   "extension_name": {
+      "message": "Accessible Read"
+   },
+   "extension_short_name": {
+      "message": "Accessible Read"
+   },
+   "languages_back_button": {
+      "message": "Terug naar opties"
+   },
+   "languages_heading": {
+      "message": "Taalopties"
+   },
+   "options_add_more_languages": {
+      "message": "Meer talen toevoegen..."
+   },
+   "options_audio_playback": {
+      "message": "Audio afspelen"
+   },
+   "options_audio_playback_embedded": {
+      "message": "Op de pagina"
+   },
+   "options_audio_playback_standalone": {
+      "message": "Apart tabblad gebruiken"
+   },
+   "options_heading": {
+      "message": "Opties"
+   },
+   "options_highlighting_off": {
+      "message": "Uitschakelen"
+   },
+   "options_highlighting_popup": {
+      "message": "Tonen in popup"
+   },
+   "options_highlighting_reader": {
+      "message": "Weergeven in leesmodus"
+   },
+   "options_highlighting_window": {
+      "message": "Tonen in apart venster"
+   },
+   "options_hotkeys_link": {
+      "message": "Sneltoetsen bewerken"
+   },
+   "options_pitch_label": {
+      "message": "Toonhoogte"
+   },
+   "options_rate_information": {
+      "message": "Snelheidsinformatie"
+   },
+   "options_rate_label": {
+      "message": "Snelheid"
+   },
+   "options_rate_warning": {
+      "message": "Let op: sommige stemmen werken mogelijk niet op hoge snelheid."
+   },
+   "options_reset_button": {
+      "message": "Resetten"
+   },
+   "options_show_highlighting": {
+      "message": "Tekstmarkering"
+   },
+   "options_stop_button": {
+      "message": "Stoppen"
+   },
+   "options_test_button": {
+      "message": "Testen"
+   },
+   "options_voice_information": {
+      "message": "Steminformatie"
+   },
+   "options_voice_label": {
+      "message": "Stem"
+   },
+   "options_voicegroup_additional": {
+      "message": "Extra stemmen"
+   },
+   "options_voicegroup_offline": {
+      "message": "Offline stemmen"
+   },
+   "options_voicegroup_standard": {
+      "message": "Standaard stemmen"
+   },
+   "options_volume_label": {
+      "message": "Volume"
+   },
+   "playback_status_cloud": {
+      "message": "Cloud"
+   },
+   "playback_status_detected_language": {
+      "message": "Gedetecteerde taal: $value$",
+      "placeholders": {
+         "value": {
+            "content": "$1"
+         }
+      }
+   },
+   "playback_status_faster": {
+      "message": "Sneller"
+   },
+   "playback_status_larger_popup": {
+      "message": "Pop-up vergroten"
+   },
+   "playback_status_larger_text": {
+      "message": "Tekst vergroten"
+   },
+   "playback_status_less_than_minute": {
+      "message": "Minder dan 1 min"
+   },
+   "playback_status_loading": {
+      "message": "Laden…"
+   },
+   "playback_status_loading_engine": {
+      "message": "$value$ laden…",
+      "placeholders": {
+         "value": {
+            "content": "$1"
+         }
+      }
+   },
+   "playback_status_minutes_left": {
+      "message": "Nog ~$value$ min",
+      "placeholders": {
+         "value": {
+            "content": "$1"
+         }
+      }
+   },
+   "playback_status_offline": {
+      "message": "Offline"
+   },
+   "playback_status_paused": {
+      "message": "Gepauzeerd"
+   },
+   "playback_status_preparing_voice": {
+      "message": "Stem voorbereiden…"
+   },
+   "playback_status_processing": {
+      "message": "Verwerking: $value$",
+      "placeholders": {
+         "value": {
+            "content": "$1"
+         }
+      }
+   },
+   "playback_status_reading_controls": {
+      "message": "Leesinstellingen"
+   },
+   "playback_status_reading_language": {
+      "message": "Voorleestaal: $value$",
+      "placeholders": {
+         "value": {
+            "content": "$1"
+         }
+      }
+   },
+   "playback_status_slower": {
+      "message": "Langzamer"
+   },
+   "playback_status_smaller_popup": {
+      "message": "Pop-up verkleinen"
+   },
+   "playback_status_smaller_text": {
+      "message": "Tekst verkleinen"
+   },
+   "playback_status_toggle_dark_mode": {
+      "message": "Donkere modus wisselen"
+   },
+   "playback_status_unavailable": {
+      "message": "Niet beschikbaar"
+   },
+   "playback_status_voice": {
+      "message": "Stem: $value$",
+      "placeholders": {
+         "value": {
+            "content": "$1"
+         }
+      }
+   },
+   "player_hidethistab_dialog_body": {
+      "message": "Als u dit tabblad verbergt, speelt Accessible Read audio af binnen de huidige webpagina. Dit betekent dat het verlaten van de pagina de spraak stopt.\n\n(Deze instelling kan worden teruggedraaid via de Opties-pagina van de extensie)"
+   },
+   "player_hidethistab_dialog_cancel_button": {
+      "message": "Annuleren"
+   },
+   "player_hidethistab_dialog_ok_button": {
+      "message": "Verbergen"
+   },
+   "player_hidethistab_dialog_title": {
+      "message": "Dit tabblad verbergen?"
+   },
+   "player_hidethistab_link": {
+      "message": "Dit tabblad verbergen"
+   },
+   "player_permission_dialog_body": {
+      "message": "Accessible Read toestaan audio af te spelen?"
+   },
+   "player_permission_dialog_ok_button": {
+      "message": "Toestaan"
+   },
+   "player_permission_dialog_title": {
+      "message": "Toestemming gevraagd"
+   },
+   "player_tab_explanation": {
+      "message": "Accessible Read gebruikt dit tabblad voor audio afspelen. Dit tabblad wordt automatisch gesloten na 5 minuten inactiviteit."
+   },
+   "reader_by": {
+      "message": "Door $author$",
+      "placeholders": {
+         "author": {
+            "content": "$1",
+            "example": "Jane Doe"
+         }
+      }
+   },
+   "reader_close": {
+      "message": "Sluiten"
+   },
+   "reader_display_settings": {
+      "message": "Weergave-instellingen"
+   },
+   "reader_expand": {
+      "message": "Uitvouwen"
+   },
+   "reader_forward": {
+      "message": "Vooruit"
+   },
+   "reader_pause": {
+      "message": "Pauzeren"
+   },
+   "reader_play": {
+      "message": "Afspelen"
+   },
+   "reader_rewind": {
+      "message": "Terug"
+   },
+   "reader_sans": {
+      "message": "Sans"
+   },
+   "reader_serif": {
+      "message": "Serif"
+   },
+   "reader_settings": {
+      "message": "Instellingen"
+   },
+   "reader_size_large": {
+      "message": "Groot"
+   },
+   "reader_size_medium": {
+      "message": "Middel"
+   },
+   "reader_size_small": {
+      "message": "Klein"
+   },
+   "reader_stop": {
+      "message": "Stoppen"
+   },
+   "reader_text_size": {
+      "message": "Tekstgrootte"
+   },
+   "reader_theme": {
+      "message": "Thema"
+   },
+   "reader_theme_dark": {
+      "message": "Donker"
+   },
+   "reader_theme_light": {
+      "message": "Licht"
+   },
+   "reader_typography": {
+      "message": "Lettertype"
+   }
+}

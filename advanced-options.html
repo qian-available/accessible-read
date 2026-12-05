@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>无障碍听读 · 高级选项与词句替换</title>
+
+  <link rel="stylesheet" type="text/css" href="css/anthropic-theme.css">
+  <link rel="stylesheet" type="text/css" href="css/common.css">
+  <link rel="stylesheet" type="text/css" href="css/advanced-options.css">
+  <script src="js/select-styles.js" defer></script>
+
+  <script src="js/theme.js"></script>
+  <script src="js/rxjs.umd.min.js"></script>
+  <script src="js/jquery-3.7.1.min.js"></script>
+  <script src="js/defaults.js"></script>
+  <script src="js/advanced-options.js"></script>
+</head>
+<body>
+  <div class="container-fluid">
+    <p class="advanced-navigation">
+      <a href="options.html" data-i18n="advanced_back_to_options">← 返回设置工作室</a>
+    </p>
+
+    <header class="ra-adv-header">
+      <p class="ra-adv-eyebrow">ADVANCED OPTIONS</p>
+      <h2>高级选项与发音词句替换</h2>
+      <p class="ra-adv-desc">修复蓝牙耳机段落首字丢失，并通过文本或正则表达式自定义专有名词、缩写与标点朗读规则。</p>
+    </header>
+
+    <div id="advanced-options">
+      <div class="ra-card ra-adv-card ra-bt-row">
+        <input type="checkbox" id="fix-bt-silence-gap">
+        <label for="fix-bt-silence-gap">使用蓝牙耳机时，修复每个段落开头丢失前几个字的问题（注入极短静音前导音）</label>
+      </div>
+
+      <section id="word-replacements-section" class="ra-card ra-adv-card">
+        <div id="word-replacements-header">
+          <div class="word-replacements-heading">
+            <h3 id="word-replacements-title" data-i18n="advanced_word_replacements_title">词句替换规则</h3>
+            <div class="word-replacements-help">
+              <button type="button" id="word-replacements-info" aria-expanded="false" aria-controls="word-replacements-instructions">
+                <span class="material-icons" aria-hidden="true"><svg><use href="img/icons.svg#info_outline"/></svg></span>
+              </button>
+              <div id="word-replacements-instructions" hidden tabindex="0" role="region" aria-labelledby="word-replacements-title">
+                <section class="rule-help-section"><h4 data-i18n="wr_help_matching"></h4><p data-i18n="wr_help_matching_body"></p></section>
+                <section class="rule-help-section"><h4 data-i18n="wr_help_patterns"></h4><p data-i18n="wr_help_patterns_body"></p></section>
+                <section class="rule-help-section"><h4 data-i18n="wr_help_order"></h4><p data-i18n="wr_help_order_body"></p></section>
+                <section class="rule-help-section"><h4 data-i18n="wr_help_examples"></h4><div class="rule-help-examples">
+                  <article class="rule-help-example"><h5 data-i18n="wr_example_pronunciation"></h5><dl><dt data-i18n="wr_type"></dt><dd data-i18n="wr_text"></dd><dt data-i18n="wr_find"></dt><dd><code>GIF</code></dd><dt data-i18n="wr_replace"></dt><dd><code>jif</code></dd></dl></article>
+                  <article class="rule-help-example"><h5 data-i18n="wr_example_abbreviation"></h5><dl><dt data-i18n="wr_type"></dt><dd data-i18n="wr_text"></dd><dt data-i18n="wr_find"></dt><dd><code>e.g.</code></dd><dt data-i18n="wr_replace"></dt><dd><code>for example</code></dd></dl></article>
+                  <article class="rule-help-example"><h5 data-i18n="wr_example_references"></h5><dl><dt data-i18n="wr_type"></dt><dd data-i18n="wr_regex"></dd><dt data-i18n="wr_find"></dt><dd><code>\[\d+\]</code></dd><dt data-i18n="wr_replace"></dt><dd><em data-i18n="wr_example_empty"></em></dd></dl></article>
+                  <article class="rule-help-example"><h5 data-i18n="wr_example_units"></h5><dl><dt data-i18n="wr_type"></dt><dd data-i18n="wr_regex"></dd><dt data-i18n="wr_find"></dt><dd><code>\b(\d+)\s*kg\b</code></dd><dt data-i18n="wr_replace"></dt><dd><code data-i18n="wr_example_capture"></code></dd></dl><p data-i18n="wr_example_result"></p></article>
+                </div></section>
+              </div>
+            </div>
+          </div>
+          <span id="word-replacements-status" class="text-muted" role="status"></span>
+        </div>
+
+        <table id="word-replacements-table" aria-labelledby="word-replacements-title">
+          <colgroup><col class="match-type"><col><col><col class="rule-actions"></colgroup>
+          <thead>
+            <tr>
+              <th data-i18n="wr_type">匹配方式</th>
+              <th data-i18n="wr_find">查找内容</th>
+              <th data-i18n="wr_replace">替换为</th>
+              <th><span class="rule-visually-hidden" data-i18n="wr_actions">操作</span></th>
+            </tr>
+          </thead>
+          <tbody id="word-replacements-rows"></tbody>
+        </table>
+        <div id="word-replacements-notice" role="status"></div>
+      </section>
+    </div>
+  </div>
+</body>
+</html>

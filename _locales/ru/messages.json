@@ -1,0 +1,305 @@
+{
+   "context_read_selection": {
+      "message": "Прочитать вслух выделенный текст"
+   },
+   "error_add_permissions": {
+      "message": "Вам необходимо предоставить Accessible Read дополнительные [разрешения](request-permissions) для этого веб-сайта."
+   },
+   "error_ajax_pdf": {
+      "message": "Сохраните этот PDF-файл на свой компьютер и откройте его в [средстве просмотра PDF](open-pdf-viewer), чтобы прочитать вслух."
+   },
+   "error_chatgpt": {
+      "message": "Нажмите на значок динамика рядом с каждым ответом, чтобы прочитать его вслух"
+   },
+   "error_file_access": {
+      "message": "Вам необходимо предоставить доступ для Accessible Read к URL-адресам файлов в расширении [настройки](open-extension-settings)"
+   },
+   "error_no_text": {
+      "message": "Не удалось найти текст для чтения. Попробуйте сначала выделить текст, который хотите прочитать."
+   },
+   "error_no_voice": {
+      "message": "Язык '{lang}' не поддерживается"
+   },
+   "error_page_unreadable": {
+      "message": "Невозможно прочитать вслух этот сайт"
+   },
+   "error_upload_pdf": {
+      "message": "Пожалуйста, используйте форму, чтобы загрузить файл PDF для чтения вслух"
+   },
+   "error_voice_unavailable": {
+      "message": "Голос недоступен, выберите другой"
+   },
+   "extension_description": {
+      "message": "Прочитайте вслух текущую статью на веб-странице одним щелчком мыши, используя преобразование текста в речь (TTS). Поддерживает более 40 языков."
+   },
+   "extension_name": {
+      "message": "Accessible Read"
+   },
+   "extension_short_name": {
+      "message": "Accessible Read"
+   },
+   "languages_back_button": {
+      "message": "Вернуться к параметрам"
+   },
+   "languages_heading": {
+      "message": "Параметры языка"
+   },
+   "options_add_more_languages": {
+      "message": "Добавить больше языков"
+   },
+   "options_audio_playback": {
+      "message": "Воспроизведение аудио"
+   },
+   "options_audio_playback_embedded": {
+      "message": "На странице"
+   },
+   "options_audio_playback_standalone": {
+      "message": "Использовать отдельную вкладку"
+   },
+   "options_heading": {
+      "message": "Параметры"
+   },
+   "options_highlighting_off": {
+      "message": "Выключить"
+   },
+   "options_highlighting_popup": {
+      "message": "Показать во всплывающем окне"
+   },
+   "options_highlighting_reader": {
+      "message": "Показать в режиме чтения"
+   },
+   "options_highlighting_window": {
+      "message": "Показать в отдельном окне"
+   },
+   "options_hotkeys_link": {
+      "message": "Изменить сочетания клавиш"
+   },
+   "options_pitch_label": {
+      "message": "Высота"
+   },
+   "options_rate_information": {
+      "message": "Информация о скорости"
+   },
+   "options_rate_label": {
+      "message": "Скорость"
+   },
+   "options_rate_warning": {
+      "message": "Примечание: некоторые голоса могут не работать на высокой скорости."
+   },
+   "options_reset_button": {
+      "message": "Сброс"
+   },
+   "options_show_highlighting": {
+      "message": "Выделение текста"
+   },
+   "options_stop_button": {
+      "message": "Остановить"
+   },
+   "options_test_button": {
+      "message": "Тест"
+   },
+   "options_voice_information": {
+      "message": "Информация о голосе"
+   },
+   "options_voice_label": {
+      "message": "Голос"
+   },
+   "options_voicegroup_additional": {
+      "message": "Дополнительные голоса"
+   },
+   "options_voicegroup_offline": {
+      "message": "Автономные голоса"
+   },
+   "options_voicegroup_standard": {
+      "message": "Стандартные голоса"
+   },
+   "options_volume_label": {
+      "message": "Громкость"
+   },
+   "playback_status_cloud": {
+      "message": "В облаке"
+   },
+   "playback_status_detected_language": {
+      "message": "Определённый язык: $value$",
+      "placeholders": {
+         "value": {
+            "content": "$1"
+         }
+      }
+   },
+   "playback_status_faster": {
+      "message": "Быстрее"
+   },
+   "playback_status_larger_popup": {
+      "message": "Увеличить всплывающее окно"
+   },
+   "playback_status_larger_text": {
+      "message": "Увеличить текст"
+   },
+   "playback_status_less_than_minute": {
+      "message": "Менее 1 мин"
+   },
+   "playback_status_loading": {
+      "message": "Загрузка…"
+   },
+   "playback_status_loading_engine": {
+      "message": "Загрузка $value$…",
+      "placeholders": {
+         "value": {
+            "content": "$1"
+         }
+      }
+   },
+   "playback_status_minutes_left": {
+      "message": "Осталось ~$value$ мин",
+      "placeholders": {
+         "value": {
+            "content": "$1"
+         }
+      }
+   },
+   "playback_status_offline": {
+      "message": "Офлайн"
+   },
+   "playback_status_paused": {
+      "message": "Приостановлено"
+   },
+   "playback_status_preparing_voice": {
+      "message": "Подготовка голоса…"
+   },
+   "playback_status_processing": {
+      "message": "Обработка: $value$",
+      "placeholders": {
+         "value": {
+            "content": "$1"
+         }
+      }
+   },
+   "playback_status_reading_controls": {
+      "message": "Настройки чтения"
+   },
+   "playback_status_reading_language": {
+      "message": "Язык чтения: $value$",
+      "placeholders": {
+         "value": {
+            "content": "$1"
+         }
+      }
+   },
+   "playback_status_slower": {
+      "message": "Медленнее"
+   },
+   "playback_status_smaller_popup": {
+      "message": "Уменьшить всплывающее окно"
+   },
+   "playback_status_smaller_text": {
+      "message": "Уменьшить текст"
+   },
+   "playback_status_toggle_dark_mode": {
+      "message": "Переключить тёмный режим"
+   },
+   "playback_status_unavailable": {
+      "message": "Недоступно"
+   },
+   "playback_status_voice": {
+      "message": "Голос: $value$",
+      "placeholders": {
+         "value": {
+            "content": "$1"
+         }
+      }
+   },
+   "player_hidethistab_dialog_body": {
+      "message": "Если вы скроете эту вкладку, «Читать вслух» будет воспроизводить аудио на текущей веб-странице. Это означает, что переход со страницы приведет к остановке речи. (Эту настройку можно отменить на странице параметров расширения)"
+   },
+   "player_hidethistab_dialog_cancel_button": {
+      "message": "Отмена"
+   },
+   "player_hidethistab_dialog_ok_button": {
+      "message": "Скрывать"
+   },
+   "player_hidethistab_dialog_title": {
+      "message": "Скрыть эту вкладку?"
+   },
+   "player_hidethistab_link": {
+      "message": "Скрыть эту вкладку"
+   },
+   "player_permission_dialog_body": {
+      "message": "Разрешить чтение вслух для воспроизведения звука?"
+   },
+   "player_permission_dialog_ok_button": {
+      "message": "Разрешать"
+   },
+   "player_permission_dialog_title": {
+      "message": "Запрошено разрешение"
+   },
+   "player_tab_explanation": {
+      "message": "Функция «Чтение вслух» использует эту вкладку для воспроизведения звука. Эта вкладка автоматически закроется через 5 минут бездействия."
+   },
+   "reader_by": {
+      "message": "Автор: $author$",
+      "placeholders": {
+         "author": {
+            "content": "$1",
+            "example": "Jane Doe"
+         }
+      }
+   },
+   "reader_close": {
+      "message": "Закрыть"
+   },
+   "reader_display_settings": {
+      "message": "Настройки отображения"
+   },
+   "reader_expand": {
+      "message": "Развернуть"
+   },
+   "reader_forward": {
+      "message": "Вперёд"
+   },
+   "reader_pause": {
+      "message": "Пауза"
+   },
+   "reader_play": {
+      "message": "Воспроизвести"
+   },
+   "reader_rewind": {
+      "message": "Назад"
+   },
+   "reader_sans": {
+      "message": "Без засечек"
+   },
+   "reader_serif": {
+      "message": "С засечками"
+   },
+   "reader_settings": {
+      "message": "Настройки"
+   },
+   "reader_size_large": {
+      "message": "Крупный"
+   },
+   "reader_size_medium": {
+      "message": "Средний"
+   },
+   "reader_size_small": {
+      "message": "Мелкий"
+   },
+   "reader_stop": {
+      "message": "Стоп"
+   },
+   "reader_text_size": {
+      "message": "Размер текста"
+   },
+   "reader_theme": {
+      "message": "Тема"
+   },
+   "reader_theme_dark": {
+      "message": "Тёмная"
+   },
+   "reader_theme_light": {
+      "message": "Светлая"
+   },
+   "reader_typography": {
+      "message": "Шрифт"
+   }
+}

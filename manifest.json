@@ -1,0 +1,117 @@
+{
+  "action": {
+    "default_icon": {
+      "16": "img/icon-16.png",
+      "32": "img/icon-32.png"
+    },
+    "default_popup": "action.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "commands": {
+    "forward": {
+      "description": "Forward",
+      "suggested_key": {
+        "default": "Alt+Period"
+      }
+    },
+    "pause": {
+      "description": "Play/Pause",
+      "suggested_key": {
+        "default": "Alt+P"
+      }
+    },
+    "play": {
+      "description": "Play/Stop",
+      "suggested_key": {
+        "default": "Alt+O"
+      }
+    },
+    "rewind": {
+      "description": "Rewind",
+      "suggested_key": {
+        "default": "Alt+Comma"
+      }
+    },
+    "stop": {
+      "description": "Stop"
+    }
+  },
+  "content_scripts": [
+    {
+      "js": [
+        "js/select-styles.js",
+        "js/immersive-styles.js",
+        "js/sentence-utils.js",
+        "js/immersive-reader.js"
+      ],
+      "matches": [
+        "http://*/*",
+        "https://*/*",
+        "file://*/*"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "cross_origin_embedder_policy": {
+    "value": "require-corp"
+  },
+  "cross_origin_opener_policy": {
+    "value": "same-origin"
+  },
+  "default_locale": "en",
+  "description": "__MSG_extension_description__",
+  "host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "icons": {
+    "128": "img/icon.png",
+    "16": "img/icon-16.png",
+    "32": "img/icon-32.png",
+    "48": "img/icon-48.png"
+  },
+  "manifest_version": 3,
+  "minimum_chrome_version": "99",
+  "name": "__MSG_extension_name__",
+  "optional_host_permissions": [
+    "file://*/*"
+  ],
+  "optional_permissions": [
+    "webNavigation"
+  ],
+  "options_page": "options.html",
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "permissions": [
+    "activeTab",
+    "contextMenus",
+    "offscreen",
+    "scripting",
+    "storage",
+    "tabs",
+    "tts"
+  ],
+  "short_name": "__MSG_extension_short_name__",
+  "version": "2.30.0",
+  "web_accessible_resources": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "resources": [
+        "player.html",
+        "sound/*",
+        "img/*",
+        "css/*"
+      ],
+      "use_dynamic_url": true
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'; frame-src 'self';"
+  }
+}
