@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import {textItemsToParagraphs, textItemsToReadingBlocks, readingRangesForSpeech} from "../js/pdf-text.mjs";
+import {textItemsToParagraphs, textItemsToReadingBlocks, readingBlocksToParagraphTexts, readingRangesForSpeech} from "../js/pdf-text.mjs";
 
 const item = (str, y = 700, height = 12) => ({str, width: str.length * 6, height, transform: [height, 0, 0, height, 40, y], hasEOL: true});
 const read = (items, ranges) => ranges.map(range => items[range.itemIndex].str.slice(range.start, range.end)).join("");
@@ -31,4 +31,15 @@ const repeatedBlocks = textItemsToReadingBlocks(repeated);
 assert.equal(readingRangesForSpeech(repeatedBlocks, ["Repeat.", "Repeat."], 1)[0].start, 8);
 assert.deepEqual(readingRangesForSpeech(blocks, ["missing text"], 0), []);
 assert.deepEqual(textItemsToReadingBlocks([{type: "beginMarkedContent"}, item("")]), []);
-console.log("PASS PDF sentence offsets, CJK line joining, dehyphenation, whitespace, UTF-16, merged/split speech, repeated text and empty pages");
+
+const multiPara = [
+  item("第一段第一句。第一段第二句。", 700),
+  item("第二段第一句。第二段第二句。", 660),
+];
+const multiBlocks = textItemsToReadingBlocks(multiPara);
+assert.deepEqual(readingBlocksToParagraphTexts(multiBlocks), [
+  "第一段第一句。第一段第二句。",
+  "第二段第一句。第二段第二句。",
+]);
+assert.deepEqual(readingBlocksToParagraphTexts(blocks), ["Native PDF reading. Second sentence. 😀 中文。"]);
+console.log("PASS PDF sentence offsets, CJK line joining, dehyphenation, whitespace, UTF-16, merged/split speech, repeated text, paragraph joining and empty pages");

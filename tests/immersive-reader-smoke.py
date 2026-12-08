@@ -221,17 +221,17 @@ try:
             check("speakers recover when a site removes only an injected marker", True)
 
 
-            page.evaluate("""() => {const p=document.createElement('p');p.id='continue-drill';p.textContent='连读验证第一句。连读验证第二句。';document.querySelector('main').prepend(p)}""")
+            page.evaluate("""() => {const p1=document.createElement('p');p1.id='continue-drill';p1.textContent='连读验证第一句。连读验证第二句。';const p2=document.createElement('p');p2.id='continue-drill-2';p2.textContent='连读验证第二段。';document.querySelector('main').prepend(p2);document.querySelector('main').prepend(p1)}""")
             wait(page,"document.querySelectorAll('#continue-drill ra-block-trigger').length === 2")
             prior_calls = len(calls)
             page.locator('#continue-drill ra-block-trigger').first.get_by_role('button').click(modifiers=['Shift'])
             deadline = time.time()+10
-            while time.time()<deadline and not any(call.get('input') == '连读验证第二句。' for call in calls[prior_calls:]):
+            while time.time()<deadline and not (rpc('getPlaybackState').get('meta',{}).get('blockIndex',0) >= 1 and any(call.get('input') == '连读验证第二段。' for call in calls[prior_calls:])):
                 page.wait_for_timeout(100)
             continuation_calls = [call.get('input') for call in calls[prior_calls:]]
-            check("continuous playback actually finishes first sentence and starts second", continuation_calls[:2] == ['连读验证第一句。','连读验证第二句。'] and rpc('getPlaybackState')['meta']['blockIndex'] >= 1)
+            check("continuous playback merges same-paragraph sentences, prefetches, and advances to next paragraph", continuation_calls[:2] == ['连读验证第一句。连读验证第二句。','连读验证第二段。'] and rpc('getPlaybackState')['meta']['blockIndex'] >= 1)
             rpc('stop')
-            page.evaluate("document.querySelector('#continue-drill').remove()")
+            page.evaluate("document.querySelector('#continue-drill').remove();document.querySelector('#continue-drill-2').remove()")
 
             page.locator("#sentences ra-block-trigger").nth(1).get_by_role("button").click()
             wait(page, "document.querySelector('#sentences ra-block-trigger[data-ra-active]') !== null")
@@ -247,12 +247,14 @@ try:
             rpc("stop")
             check("sentence click never follows the page link", page.url == BASE + "/")
             check("no upstream language detection or announcements", not any("detect-language" in url or "announcement" in url for url in requests))
+            before_shift = len(calls)
             page.locator("#sentences ra-block-trigger").nth(2).get_by_role("button").click(modifiers=["Shift"])
             deadline = time.time() + 15
             while time.time() < deadline and rpc("getPlaybackState").get("state") != "PLAYING":
                 page.wait_for_timeout(100)
             single = rpc("getPlaybackState")
-            check("Shift click restores reading from the chosen sentence onward", single.get("state") == "PLAYING" and single["meta"]["mode"] == "continuous" and single["meta"]["totalBlocks"] > 1 and calls[-1]["input"] == "第三句话！")
+            shift_calls = [call.get("input") for call in calls[before_shift:]]
+            check("Shift click restores reading from the chosen sentence onward", single.get("state") == "PLAYING" and single["meta"]["mode"] == "continuous" and single["meta"]["totalBlocks"] > 1 and shift_calls and shift_calls[0] == "第三句话！")
             check("mini controls show state without copying webpage text", page.locator(".ra-mini-snippet").inner_text() in ["正在朗读", "正在准备语音", "已暂停"])
             rpc("stop")
 
@@ -268,12 +270,14 @@ try:
             page.locator('.ra-sel-pop.ra-visible').wait_for(state='visible')
             page.wait_for_timeout(200)
             page.screenshot(path=str(WORK / "selection-continue.png"))
+            before_sel_cont = len(calls)
             page.locator("[data-sel-act='continuous']").click()
             deadline = time.time() + 15
             while time.time() < deadline and rpc("getPlaybackState").get("state") != "PLAYING":
                 page.wait_for_timeout(100)
             selected = rpc("getPlaybackState")
-            check("selection continuation starts exactly at the selected character", selected.get("state") == "PLAYING" and selected["meta"]["mode"] == "continuous" and calls[-1]["input"] == "点和链接。")
+            sel_cont_calls = [call.get("input") for call in calls[before_sel_cont:]]
+            check("selection continuation starts exactly at the selected character and merges rest of paragraph", selected.get("state") == "PLAYING" and selected["meta"]["mode"] == "continuous" and sel_cont_calls and sel_cont_calls[0] == "点和链接。第三句话！")
             rpc("stop")
             page.evaluate("window.getSelection().removeAllRanges()")
             # Real web components (including nested comment roots) must work even

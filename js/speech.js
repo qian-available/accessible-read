@@ -6,14 +6,9 @@ function Speech(texts, options) {
   this.rate$ = options.rate$ = new rxjs.BehaviorSubject(options.rate)
 
   const wordReplacements = parseWordReplacements(options.wordReplacements).rules
-  if (wordReplacements.length) {
-    const replaceWords = createWordReplacer(wordReplacements)
-    texts = texts.map(replaceWords)
-  }
-  for (var i=0; i<texts.length; i++) if (/[\w)]$/.test(texts[i])) texts[i] += '.';
-  if (texts.length) texts = getChunks(texts.join("\n\n"));
-
+  const replaceWords = wordReplacements.length ? createWordReplacer(wordReplacements) : null
   const engine = pickEngine()
+  texts = prepareChunks(texts)
   const canChangeRate = engine.stop == null
   const statusId = crypto.randomUUID()
   let navigationRevision = 0
@@ -44,6 +39,24 @@ function Speech(texts, options) {
     playbackState$.next("resumed")
   }
   this.gotoEnd = () => { navigationRevision++; cmd$.next({name: "gotoEnd"}) }
+  this.canPrefetch = () => engine.prefetch != null
+  this.prefetchRawTexts = nextRawTexts => {
+    if (engine.prefetch == null) return 0
+    const nextChunks = prepareChunks(nextRawTexts)
+    if (!nextChunks.length) return 0
+    engine.prefetch(nextChunks[0], options)
+    if (nextChunks[0].length < 100 && nextChunks[1]) {
+      engine.prefetch(nextChunks[1], options)
+    }
+    return nextChunks[0].length
+  }
+
+  function prepareChunks(rawTexts) {
+    let list = Array.isArray(rawTexts) ? rawTexts.slice() : []
+    if (replaceWords) list = list.map(replaceWords)
+    for (var i = 0; i < list.length; i++) if (/[\w)]$/.test(list[i])) list[i] += '.';
+    return list.length ? getChunks(list.join("\n\n")) : []
+  }
 
   function pickEngine() {
     if (isCustomApiVoice(options.voice) && typeof customApiTtsEngine != "undefined") return customApiTtsEngine;
@@ -60,7 +73,10 @@ function Speech(texts, options) {
       var customLimit = options.voice.provider == "volcengine" ? 280
         : options.voice.provider == "dashscope" ? 450
         : 500;
-      return new CharBreaker(customLimit, punctuator, 120).breakText(text);
+      var combineLimit = options.voice.provider == "volcengine" ? 240
+        : options.voice.provider == "dashscope" ? 400
+        : 440;
+      return new CharBreaker(customLimit, punctuator, combineLimit).breakText(text);
     }
     if (isOfflineVoice(options.voice)) {
       return punctuator.getParagraphs(text).flatMap(paragraph => punctuator.getSentences(paragraph));
@@ -184,7 +200,7 @@ function Speech(texts, options) {
     )
   )
   .subscribe({
-    next(event) {
+    next: event => {
       isLoadingSubject.next(event.type == "load")
       switch (event.type) {
         case "start":
@@ -204,7 +220,10 @@ function Speech(texts, options) {
               if (nextText.length < 100) {
                 const followingText = texts[nextIndex + 1]
                 if (followingText) engine.prefetch(followingText, options)
+                else if (this.onNeedNextPrefetch) this.onNeedNextPrefetch()
               }
+            } else if (this.onNeedNextPrefetch) {
+              this.onNeedNextPrefetch()
             }
           }
           break

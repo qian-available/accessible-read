@@ -64,10 +64,12 @@ export function textItemsToParagraphs(items) {
 export function textItemsToReadingBlocks(items) {
   const blocks = [];
   const segmenter = typeof Intl.Segmenter === "function" ? new Intl.Segmenter(undefined, {granularity: "sentence"}) : null;
+  let paragraphIndex = 0;
   for (const chars of paragraphsWithOffsets(items)) {
     const text = chars.map(char => char.char).join("");
     const parts = segmenter ? segmenter.segment(text)
       : Array.from(text.matchAll(/[^。！？!?]+[。！？!?]*|[。！？!?]+/g), match => ({segment: match[0], index: match.index}));
+    let addedInParagraph = false;
     for (const part of parts) {
       const start = part.index + part.segment.length - part.segment.trimStart().length;
       const end = part.index + part.segment.trimEnd().length;
@@ -81,10 +83,40 @@ export function textItemsToReadingBlocks(items) {
         if (last && last.itemIndex === char.itemIndex && last.end === char.offset) last.end++;
         else ranges.push({itemIndex: char.itemIndex, start: char.offset, end: char.offset + 1});
       }
-      blocks.push({text: value, ranges, chars: chars.slice(start, end)});
+      blocks.push({text: value, ranges, chars: chars.slice(start, end), paragraphIndex});
+      addedInParagraph = true;
     }
+    if (addedInParagraph) paragraphIndex++;
   }
   return blocks;
+}
+
+// Re-join sentences belonging to the same PDF paragraph without injecting "\n\n"
+// so TTS engines synthesize a paragraph continuously instead of pausing per sentence.
+export function readingBlocksToParagraphTexts(blocks) {
+  if (!Array.isArray(blocks) || !blocks.length) return [];
+  const paragraphs = [];
+  let currentIndex = null;
+  let currentText = "";
+  for (const block of blocks) {
+    const text = String(block?.text || "").trim();
+    if (!text) continue;
+    const pIndex = Number.isInteger(block?.paragraphIndex) ? block.paragraphIndex : null;
+    if (currentText && pIndex !== null && pIndex === currentIndex) {
+      if (/[\u3000-\u303f\uff00-\uffef\u4e00-\u9fff\u3040-\u30ff]$/.test(currentText)
+        && /^[\u3000-\u303f\uff00-\uffef\u4e00-\u9fff\u3040-\u30ff]/.test(text)) {
+        currentText += text;
+      } else {
+        currentText += " " + text;
+      }
+    } else {
+      if (currentText) paragraphs.push(currentText);
+      currentText = text;
+      currentIndex = pIndex;
+    }
+  }
+  if (currentText) paragraphs.push(currentText);
+  return paragraphs;
 }
 
 // Engines may merge short sentences or split a long sentence. Locate the actual

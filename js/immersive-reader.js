@@ -1335,15 +1335,39 @@
       showToast("没有找到可继续朗读的句子，请重新划选文字。");
       return;
     }
-    var payload = state.orderedBlocks.slice(index).map(function (entry) { return {id: entry.id, text: entry.text}; });
-    if (typeof startOffset === "number" && anchor) {
-      var first = state.orderedBlocks[index];
-      var group = sentenceGroups.get(first.el);
-      if (group && first.el === anchor.el) {
-        payload[0].text = group.raw.slice(Math.max(first.sourceStart, startOffset), first.sourceEnd).replace(/\s+/g, " ").trim();
+    var slice = state.orderedBlocks.slice(index);
+    var payload = [];
+    for (var i = 0; i < slice.length; ) {
+      var first = slice[i];
+      var endIdx = i;
+      while (endIdx + 1 < slice.length && slice[endIdx + 1].el === first.el) {
+        endIdx++;
       }
+      var last = slice[endIdx];
+      var group = sentenceGroups.get(first.el);
+      var mergedText = "";
+      if (group && typeof first.sourceStart === "number" && typeof last.sourceEnd === "number") {
+        var sliceStart = (i === 0 && typeof startOffset === "number" && anchor && first.el === anchor.el)
+          ? Math.max(first.sourceStart, startOffset)
+          : first.sourceStart;
+        mergedText = group.raw.slice(sliceStart, last.sourceEnd).replace(/\s+/g, " ").trim();
+      } else {
+        for (var k = i; k <= endIdx; k++) {
+          var partText = slice[k].text;
+          if (!partText) continue;
+          if (!mergedText) mergedText = partText;
+          else if (/[\u3000-\u303f\uff00-\uffef\u4e00-\u9fff\u3040-\u30ff]$/.test(mergedText) && /^[\u3000-\u303f\uff00-\uffef\u4e00-\u9fff\u3040-\u30ff]/.test(partText)) {
+            mergedText += partText;
+          } else {
+            mergedText += " " + partText;
+          }
+        }
+      }
+      if (mergedText) {
+        payload.push({id: first.id, text: mergedText});
+      }
+      i = endIdx + 1;
     }
-    payload = payload.filter(function (entry) { return !!entry.text; });
     if (!payload.length) { continuousMode = false; return; }
     state.localPlaybackOwner = true;
     playbackStarting = true;

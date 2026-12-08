@@ -50,6 +50,7 @@ function BlockListSource(blocks, startIndex, opts) {
   let activeIndex = safeStart
 
   this.minIndex = mode == "continuous" ? 0 : safeStart
+  this.supportsQuietPrefetch = mode == "continuous"
   this.ready = Promise.resolve({
     lang: opts.lang,
     detectedLang: opts.lang || undefined,
@@ -103,6 +104,8 @@ function TabSource() {
   var sendToSource;
   var tabId = null;
   var sourceSignature = null;
+  const self = this;
+  this.supportsQuietPrefetch = false;
 
   this.ready = brapi.storage.local.get(["sourceUri"])
     .then(({sourceUri: uri}) => {
@@ -129,6 +132,7 @@ function TabSource() {
       else if (uri.startsWith("pdfviewer:")) {
         tabId = Number(uri.slice("pdfviewer:".length))
         sendToSource = sendToPdfViewer
+        self.supportsQuietPrefetch = true
         return sendToSource({method: "getDocumentInfo"})
       }
       else throw new Error("Invalid source")
@@ -293,7 +297,15 @@ function Doc(source, onEnd) {
     if (activeSpeech) return;
     activeSpeech = await promiseTimeout(10000, "语音初始化超时，请检查语音设置后重试。", getSpeech(texts));
     await wait(playbackState, "resumed")
-    activeSpeech.onEnd = function(err) {
+    const speech = activeSpeech;
+    const blockIndex = currentIndex;
+    let prefetchedNextBlock = false;
+    speech.onNeedNextPrefetch = function() {
+      if (prefetchedNextBlock || activeSpeech !== speech || !source.supportsQuietPrefetch) return;
+      prefetchedNextBlock = true;
+      prefetchUpcomingBlocks(speech, blockIndex + 1).catch(() => {});
+    };
+    speech.onEnd = function(err) {
       if (err) {
         if (onEnd) onEnd(err);
       }
@@ -306,8 +318,30 @@ function Doc(source, onEnd) {
           })
       }
     };
-    if (rewinded) await activeSpeech.gotoEnd();
-    return activeSpeech.play();
+    if (rewinded) await speech.gotoEnd();
+    return speech.play();
+  }
+
+  async function prefetchUpcomingBlocks(speech, startIndex) {
+    if (!speech || typeof speech.canPrefetch != "function" || !speech.canPrefetch()) return;
+    let idx = startIndex;
+    let prefetched = 0;
+    let skippedEmpty = 0;
+    while (prefetched < 2 && skippedEmpty < 5) {
+      if (activeSpeech !== speech || playbackState.value !== "resumed") return;
+      const nextTexts = await source.getTexts(idx, true).catch(() => null);
+      if (activeSpeech !== speech || playbackState.value !== "resumed") return;
+      if (!nextTexts) return;
+      if (!nextTexts.length) {
+        idx++;
+        skippedEmpty++;
+        continue;
+      }
+      const firstLen = speech.prefetchRawTexts(nextTexts.map(preprocess));
+      prefetched++;
+      idx++;
+      if (!firstLen || firstLen >= 100) break;
+    }
   }
 
   function preprocess(text) {

@@ -1,6 +1,6 @@
 
 import * as pdfjs from "./vendor/pdfjs/build/pdf.mjs";
-import { textItemsToReadingBlocks, readingRangesForSpeech } from "./pdf-text.mjs";
+import { textItemsToReadingBlocks, readingBlocksToParagraphTexts, readingRangesForSpeech } from "./pdf-text.mjs";
 import { PdfReadingSurface } from "./pdf-reading-surface.mjs";
 import { PdfOutline } from "./pdf-outline.mjs";
 
@@ -92,7 +92,7 @@ registerMessageListener("pdfViewer:" + tab.id, {
     await requireDocument();
     if (!Number.isInteger(index) || index < 0 || index >= pdf.numPages) return null;
     const data = await getPageData(index);
-    if (quietly) return data.blocks.map(block => block.text);
+    if (quietly) return readingBlocksToParagraphTexts(data.blocks);
     activePage = index;
     activeBlocks = data.blocks;
     if (pendingStart?.page === index) {
@@ -102,7 +102,7 @@ registerMessageListener("pdfViewer:" + tab.id, {
     }
     await surface.showPage(index, currentPage !== index);
     updatePageStatus(index);
-    return activeBlocks.map(block => block.text);
+    return readingBlocksToParagraphTexts(activeBlocks);
   }
 });
 
@@ -250,7 +250,7 @@ function sliceBlock(block, offset) {
     if (previous?.itemIndex === char.itemIndex && previous.end === char.offset) previous.end++;
     else ranges.push({itemIndex: char.itemIndex, start: char.offset, end: char.offset + 1});
   }
-  return {text: chars.map(char => char.char).join(""), chars, ranges};
+  return {text: chars.map(char => char.char).join(""), chars, ranges, paragraphIndex: block.paragraphIndex};
 }
 
 async function readFrom(page, block, continuous, offset = 0) {
